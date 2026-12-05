@@ -162,6 +162,11 @@ return {
 		"selimacerbas/mdkite.nvim",
 		dependencies = { "selimacerbas/kitehost.nvim" },
 		ft = { "markdown", "mermaid" },
+		opts = {
+			instance_mode = "multi",
+			port = 0,
+			open_browser = true,
+		},
 		-- config = function()
 		-- 	require("mdkite").setup({
 		-- 		mermaid_elk = true,
