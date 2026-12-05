@@ -105,9 +105,7 @@ return {
 		enabled = false,
 	},
 	{
-		-- Fork branch merging the checkbox sync and checkbox cycle PRs
-		"necrom4/markdown-plus.nvim",
-		branch = "all-features",
+		"yousefhadder/markdown-plus.nvim",
 		ft = { "markdown" },
 		init = function()
 			vim.api.nvim_create_autocmd("FileType", {
