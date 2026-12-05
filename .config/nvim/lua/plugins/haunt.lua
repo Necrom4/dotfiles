@@ -1,5 +1,5 @@
 return {
-	"TheNoeTrevino/haunt.nvim",
+	"https://git.thenoetrevino.com/noe.trevino/haunt.nvim",
 	opts = {
 		sign = "󰆉",
 		sign_hl = "MiniIconsPurple",
