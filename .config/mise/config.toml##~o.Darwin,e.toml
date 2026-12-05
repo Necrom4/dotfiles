@@ -70,12 +70,7 @@ run = "$HOME/.config/tmux/plugins/tpm/bin/install_plugins && $HOME/.config/tmux/
 quiet = true
 
 [tasks."update:yazi-plugins"]
-run = [
-  "rm -rf ~/.config/yazi/plugins/* ~/.config/yazi/flavors/*",
-  "yadm checkout -- ~/.config/yazi/",
-  "ya pkg upgrade",
-  "git clone https://gitlab.com/WhoSowSee/whoosh.yazi.git ~/.config/yazi/plugins/whoosh.yazi"
-]
+run = "ya pkg upgrade"
 quiet = true
 
 [tasks."update:zinit"]
