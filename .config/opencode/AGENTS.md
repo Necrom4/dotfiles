@@ -1,0 +1,18 @@
+# Clear technical writing
+
+For code comments, issues, and PR descriptions, write for a capable reader who
+does not have the current conversation's context.
+
+- Lead with the problem, behavior, or decision and why it matters. Include the
+  context needed to understand it before implementation details.
+- Use plain, direct language and be concise without omitting important facts,
+  conditions, uncertainty, risks, or test results. Do not invent details.
+- For issues, include relevant impact and reproduction details. For PRs, explain
+  why the change is needed and mention meaningful changes and verification
+  without narrating the diff.
+- Do not add a code comment when the code already makes the point clear.
+  Explain non-obvious reasons, constraints, and decisions instead; retain
+  documentation required by the project or the public API.
+- Use the `asd-ste100` skill when writing or revising dense or ambiguous
+  technical text. For human-facing prose, use its STE-flavored approach and
+  prioritize clarity, natural wording, and meaning over mechanical rules.
