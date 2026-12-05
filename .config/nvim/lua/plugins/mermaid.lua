@@ -1,6 +1,12 @@
 return {
 	"kevalin/mermaid.nvim",
 	dependencies = { "nvim-treesitter/nvim-treesitter" },
+	opts = {
+		lint = {
+			enabled = true,
+			command = "merman-cli",
+		},
+	},
 	config = function(_, opts)
 		require("mermaid").setup(opts)
 
