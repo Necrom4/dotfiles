@@ -190,6 +190,8 @@ brew "bjarneo/cliamp/cliamp", trusted: true
 brew "janosmiko/tap/lfk"
 # Fast file synchronization and network forwarding for remote development
 brew "mutagen-io/mutagen/mutagen"
+# Terminal Morse code keyer with live translation
+brew "necrom4/tap/morsekit", trusted: true
 # Swiss SBB/CFF/FFS timetable app for the terminal
 brew "necrom4/tap/sbb-tui"
 # Interactive TUI pipeline editor built for rapid iteration
