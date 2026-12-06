@@ -208,6 +208,7 @@ cask "dash"
 cask "discord"
 # System-wide audio equaliser
 cask "eqmac"
+# Commit Mono patched with Nerd Fonts developer icons
 cask "font-commit-mono-nerd-font"
 # Free and open-source image editor
 cask "gimp"
