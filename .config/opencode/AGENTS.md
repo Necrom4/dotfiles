@@ -1,12 +1,15 @@
 # Clear technical writing
 
-For code comments, issues, and PR descriptions, write for a capable reader who
-does not have the current conversation's context.
+For commit messages, code comments, issues, and PR descriptions, write for a
+capable reader who does not have the current conversation's context.
 
 - Lead with the problem, behavior, or decision and why it matters. Include the
   context needed to understand it before implementation details.
 - Use plain, direct language and be concise without omitting important facts,
   conditions, uncertainty, risks, or test results. Do not invent details.
+- In commit bodies, explain the non-obvious reason for the change. Describe
+  the change briefly, and omit consequences and details the reader can infer.
+  Prefer past tense for completed changes. Wrap body lines at 72 characters.
 - For issues, include relevant impact and reproduction details. For PRs, explain
   why the change is needed and mention meaningful changes and verification
   without narrating the diff.
