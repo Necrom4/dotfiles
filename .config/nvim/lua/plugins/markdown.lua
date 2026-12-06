@@ -149,6 +149,20 @@ return {
 		},
 		keys = {
 			{
+				"<localleader>mt",
+				function()
+					local markdown_plus = require("markdown-plus")
+					local config = vim.deepcopy(markdown_plus.config)
+					config.features.list_management = not config.features.list_management
+					markdown_plus.setup(config)
+					vim.notify(
+						"Markdown list management " .. (config.features.list_management and "enabled" or "disabled")
+					)
+				end,
+				ft = "markdown",
+				desc = "Toggle Markdown list management",
+			},
+			{
 				"<a-x>",
 				"<Plug>(MarkdownPlusCycleCheckbox)",
 				ft = "markdown",
