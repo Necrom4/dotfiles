@@ -163,6 +163,9 @@ ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZVM_CLIPBOARD_COPY_CMD='clipcopy'
 ZVM_CLIPBOARD_PASTE_CMD='clippaste'
 ZVM_INIT_MODE=sourcing
+# The NEX engine currently leaves normal-mode y, d and c on Zsh's built-in
+# widgets, bypassing zsh-vi-mode's operators and clipboard integration.
+ZVM_READKEY_ENGINE=zle
 ZVM_SYSTEM_CLIPBOARD_ENABLED=true
 ZVM_VI_HIGHLIGHT_BACKGROUND=#636DA6
 ZVM_VI_HIGHLIGHT_FOREGROUND=#82AAFF
@@ -170,9 +173,13 @@ ZVM_VI_SURROUND_BINDKEY='s-prefix'
 
 # KEYBINDINGS
 bindkey -v
-bindkey '^x' clear-screen
-bindkey '^h' vi-backward-char
-bindkey '^l' vi-forward-char
+
+_setup_vi_insert_keybindings() {
+  zvm_bindkey viins '^x' clear-screen
+  zvm_bindkey viins '^h' vi-backward-char
+  zvm_bindkey viins '^l' vi-forward-char
+}
+zvm_after_init_commands+=(_setup_vi_insert_keybindings)
 
 insert-newline() {
   LBUFFER+="${RBUFFER[1]}"$'\n'
