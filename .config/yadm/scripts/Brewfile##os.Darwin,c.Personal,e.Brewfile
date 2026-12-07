@@ -116,6 +116,8 @@ brew "pandoc"
 brew "poppler"
 # Object-relational database system
 brew "postgresql@18", restart_service: :changed, link: true
+# Hook preloader
+brew "proxychains-ng"
 # Multi-purpose desktop calculator
 brew "qalculate-qt"
 # Tools for and transforming and inspecting PDF files
@@ -152,6 +154,10 @@ brew "timewarrior"
 brew "tldr"
 # Terminal multiplexer
 brew "tmux"
+# Anonymizing overlay network for TCP
+brew "tor", restart_service: :changed
+# Use SOCKS-friendly applications with Tor
+brew "torsocks"
 # Command-line translator using Google Translate and more
 brew "translate-shell"
 # Lightweight BitTorrent client
