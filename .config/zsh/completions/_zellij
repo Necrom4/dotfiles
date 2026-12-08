@@ -1,5 +1,15 @@
 #compdef zellij
 
+# Local addition: regenerate with `zellij setup --generate-completion zsh`,
+# then restore this helper and the session-name completion actions below.
+# The generated initial-command completions are also removed: their unrestricted
+# suggestions otherwise appear alongside session names before a command is given.
+_zellij_sessions() {
+    local -a sessions
+    sessions=("${(@f)$(command zellij list-sessions --short --no-formatting 2>/dev/null)}")
+    (( ${#sessions} )) && _describe -t sessions 'zellij session' sessions
+}
+
 autoload -U is-at-least
 
 _zellij() {
@@ -3024,8 +3034,7 @@ _arguments "${_arguments_options[@]}" : \
 '--create-background[Create a detached session in the background if one does not exist]' \
 '-h[Print help]' \
 '--help[Print help]' \
-'::session_name -- Name of the session to attach to:_default' \
-'::initial_command -- Command to run in the first pane of the session, if it is created:_default' \
+'::session_name -- Name of the session to attach to:_zellij_sessions' \
 ":: :_zellij__subcmd__attach_commands" \
 "*::: :->attach" \
 && ret=0
@@ -3181,8 +3190,7 @@ _arguments "${_arguments_options[@]}" : \
 '--create-background[Create a detached session in the background if one does not exist]' \
 '-h[Print help]' \
 '--help[Print help]' \
-'::session_name -- Name of the session to attach to:_default' \
-'::initial_command -- Command to run in the first pane of the session, if it is created:_default' \
+'::session_name -- Name of the session to attach to:_zellij_sessions' \
 ":: :_zellij__subcmd__attach_commands" \
 "*::: :->attach" \
 && ret=0
@@ -3322,28 +3330,28 @@ esac
 _arguments "${_arguments_options[@]}" : \
 '-h[Print help]' \
 '--help[Print help]' \
-'::session_name -- Name of the session to watch:_default' \
+'::session_name -- Name of the session to watch:_zellij_sessions' \
 && ret=0
 ;;
 (w)
 _arguments "${_arguments_options[@]}" : \
 '-h[Print help]' \
 '--help[Print help]' \
-'::session_name -- Name of the session to watch:_default' \
+'::session_name -- Name of the session to watch:_zellij_sessions' \
 && ret=0
 ;;
 (kill-session)
 _arguments "${_arguments_options[@]}" : \
 '-h[Print help]' \
 '--help[Print help]' \
-'::target_session -- Name of target session:_default' \
+'::target_session -- Name of target session:_zellij_sessions' \
 && ret=0
 ;;
 (k)
 _arguments "${_arguments_options[@]}" : \
 '-h[Print help]' \
 '--help[Print help]' \
-'::target_session -- Name of target session:_default' \
+'::target_session -- Name of target session:_zellij_sessions' \
 && ret=0
 ;;
 (delete-session)
@@ -3352,7 +3360,7 @@ _arguments "${_arguments_options[@]}" : \
 '--force[Kill the session if it'\''s running before deleting it]' \
 '-h[Print help]' \
 '--help[Print help]' \
-'::target_session -- Name of target session:_default' \
+'::target_session -- Name of target session:_zellij_sessions' \
 && ret=0
 ;;
 (d)
@@ -3361,7 +3369,7 @@ _arguments "${_arguments_options[@]}" : \
 '--force[Kill the session if it'\''s running before deleting it]' \
 '-h[Print help]' \
 '--help[Print help]' \
-'::target_session -- Name of target session:_default' \
+'::target_session -- Name of target session:_zellij_sessions' \
 && ret=0
 ;;
 (kill-all-sessions)
@@ -3903,8 +3911,7 @@ _arguments "${_arguments_options[@]}" : \
 '(--inbox --sessions --standalone --watch --headless)--background[Start the desktop app without opening a window]' \
 '-h[Print help]' \
 '--help[Print help]' \
-'::session_name -- Name of the session to attach to:_default' \
-'::initial_command -- Command to run in the first pane of the session, if it is created:_default' \
+'::session_name -- Name of the session to attach to:_zellij_sessions' \
 ":: :_zellij__subcmd__terminal_commands" \
 "*::: :->terminal" \
 && ret=0
