@@ -37,33 +37,8 @@ keybinds preset="unlock-first" unlock="Ctrl Space" {
 // Built-in aliases cannot be deleted: this block can only add to or override them
 // (removing an override brings back the built-in one)
 plugins {
-    // Keep the built-in status-bar for mode hints; style the tab bar separately.
-    tab-bar location="https://github.com/dj95/zjstatus/releases/download/v0.25.0/zjstatus.wasm" {
-        format_left "#[fg=#1b1d2b,bg=#c3e88d,bold]  {session} #[fg=#c3e88d]{tabs}"
-        format_right "#[fg=#3b4261]{command_identity}#[fg=#82aaff,bg=#3b4261]{command_clock}"
-        format_space "#[bg=default]"
-        // zjstatus cannot shorten individual tab names. Keep the bar from
-        // overlapping, and show a window of tabs around the selected one.
-        format_hide_on_overlength "true"
-        format_precedence "rlc"
-        tab_display_count "4"
-        tab_truncate_start_format "#[fg=#82aaff]‹{count} "
-        tab_truncate_end_format "#[fg=#82aaff] {count}›"
-        command_identity_command "sh -c \"printf '%s@%s' $(id -un) $(hostname)\""
-        command_identity_format "#[fg=#82aaff,bg=#3b4261] {stdout} "
-        command_identity_interval "0"
-        command_clock_command "date \"+%X %x\""
-        command_clock_format "#[fg=#1b1d2b,bg=#82aaff] {stdout} "
-        command_clock_interval "1"
-        tab_normal "#[fg=#3b4261]#[fg=#82aaff,bg=#3b4261]{index}│{name}#[fg=#3b4261]"
-        tab_active "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name}#[fg=#82aaff]"
-        tab_fullscreen_indicator "󰊓"
-        tab_sync_indicator "󰓦"
-        tab_normal_fullscreen "#[fg=#3b4261]#[fg=#82aaff,bg=#3b4261]{index}│{name} {fullscreen_indicator}#[fg=#3b4261]"
-        tab_active_fullscreen "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name} {fullscreen_indicator}#[fg=#82aaff]"
-        tab_normal_sync "#[fg=#3b4261]#[fg=#82aaff,bg=#3b4261]{index}│{name} {sync_indicator}#[fg=#3b4261]"
-        tab_active_sync "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name} {sync_indicator}#[fg=#82aaff]"
-        hide_frame_for_single_pane "false"
+    tab-bar location="zellij:bars" {
+        role "tab-bar"
     }
     status-bar location="zellij:bars" {
         role "status-bar"
