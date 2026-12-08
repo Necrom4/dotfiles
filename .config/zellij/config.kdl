@@ -15,6 +15,20 @@
 //     }
 // }
 
+// A Vim-navigable session/tab/pane tree; the built-in session manager remains
+// available with Ctrl o, w. Open this alternative with Ctrl o, t.
+keybinds {
+    session {
+        bind "t" {
+            LaunchOrFocusPlugin "https://github.com/laperlej/zellij-choose-tree/releases/download/v0.5.0/zellij-choose-tree.wasm" {
+                floating true
+                move_to_focused_tab true
+            }
+            SwitchToMode "Normal"
+        }
+    }
+}
+
 // Plugin aliases - can be used to change the implementation of Zellij
 // changing these requires a restart to take effect
 // Built-in aliases cannot be deleted: this block can only add to or override them
