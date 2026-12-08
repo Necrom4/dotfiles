@@ -20,6 +20,8 @@
 keybinds preset="unlock-first" unlock="Ctrl Space" {
     normal {
         bind "Tab" { SwitchToMode "Tab"; }
+        bind "Space" { SwitchToMode "Scroll"; }
+        bind "s" { SwitchToMode "Session"; }
         // Show the user, host and local date/time without a permanent bar row.
         bind "I" {
             Run "sh" "-c" "zellij prompt notify \"$(id -un)@$(hostname)  $(date '+%X %x')\" --timeout 8s" {
@@ -27,6 +29,25 @@ keybinds preset="unlock-first" unlock="Ctrl Space" {
             }
             SwitchToMode "Locked"
         }
+    }
+    pane {
+        bind "s" { NewPane "Down"; SwitchToMode "Locked"; }
+        bind "v" { NewPane "Right"; SwitchToMode "Locked"; }
+    }
+    scroll {
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "Ctrl j" { HalfPageScrollDown; }
+        bind "Ctrl k" { HalfPageScrollUp; }
+        bind "g" "Home" { ScrollToTop; }
+        bind "G" "End" { ScrollToBottom; }
+    }
+    search {
+        bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
+        bind "Ctrl j" { HalfPageScrollDown; }
+        bind "Ctrl k" { HalfPageScrollUp; }
+        bind "g" "Home" { ScrollToTop; }
+        bind "G" "End" { ScrollToBottom; }
+        bind "N" { Search "up"; }
     }
     session {
         bind "t" {
