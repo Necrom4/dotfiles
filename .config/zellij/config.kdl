@@ -324,7 +324,7 @@ scrollback_lines_to_serialize 2000
 // "default" and "default-light" pair is bundled as "classic".
 // Default: default
 //
-// theme "default"
+theme "tokyonight_moon"
 
 // Themes to use when the host terminal reports a dark or light color palette.
 // When neither is set and no `theme` is set either, the bundled "default" and
