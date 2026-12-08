@@ -174,7 +174,7 @@ context_menu {
 // action without bar names hides every bar the next time it hides; to toggle
 // only the bars set here, name them, eg. ToggleBars "status-bar".
 //
-// bars_hidden_on_start "all"
+bars_hidden_on_start "status-bar"
 
 // Briefly show a note saying what was hidden and how to show it again whenever
 // bars are hidden
