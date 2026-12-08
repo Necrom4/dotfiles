@@ -18,6 +18,9 @@
 // A Vim-navigable session/tab/pane tree; the built-in session manager remains
 // available with Ctrl Space, o, w. Open this alternative with Ctrl Space, o, t.
 keybinds preset="unlock-first" unlock="Ctrl Space" {
+    normal {
+        bind "Tab" { SwitchToMode "Tab"; }
+    }
     session {
         bind "t" {
             LaunchOrFocusPlugin "https://github.com/laperlej/zellij-choose-tree/releases/download/v0.5.0/zellij-choose-tree.wasm" {
