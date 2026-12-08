@@ -42,6 +42,13 @@ plugins {
         format_left "#[fg=#1b1d2b,bg=#c3e88d,bold]  {session} #[fg=#c3e88d]{tabs}"
         format_right "#[fg=#3b4261]{command_identity}#[fg=#82aaff,bg=#3b4261]{command_clock}"
         format_space "#[bg=default]"
+        // zjstatus cannot shorten individual tab names. Keep the bar from
+        // overlapping, and show a window of tabs around the selected one.
+        format_hide_on_overlength "true"
+        format_precedence "rlc"
+        tab_display_count "4"
+        tab_truncate_start_format "#[fg=#82aaff]‹{count} "
+        tab_truncate_end_format "#[fg=#82aaff] {count}›"
         command_identity_command "sh -c \"printf '%s@%s' $(id -un) $(hostname)\""
         command_identity_format "#[fg=#82aaff,bg=#3b4261] {stdout} "
         command_identity_interval "0"
