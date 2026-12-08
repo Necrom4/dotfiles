@@ -141,8 +141,6 @@ brew "yazi"
 brew "youplot"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
-# Pluggable terminal workspace, with terminal multiplexer as the base feature
-brew "zellij"
 # Compression and file packaging/archive utility
 brew "zip"
 # A retro terminal music player inspired by Winamp 2.x
