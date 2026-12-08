@@ -1750,19 +1750,29 @@
     prompt_example
   }
 
+  # Track shell depth across child shells and multiplexer panes. A new pane is
+  # one level deeper, regardless of extra shell wrappers used to launch it.
+  local nest_context="${TMUX_PANE:-}:${ZELLIJ_SESSION_NAME:-}:${ZELLIJ_PANE_ID:-}"
+  local nest_level
+  if [[ ${_P10K_NEST_SHLVL:-} == <-> && ${_P10K_NEST_LEVEL:-} == <-> ]]; then
+    nest_level=$_P10K_NEST_LEVEL
+    if [[ $nest_context != ${_P10K_NEST_CONTEXT:-} && $nest_context != :: ]]; then
+      (( ++nest_level ))
+    elif (( SHLVL > _P10K_NEST_SHLVL )); then
+      (( nest_level += SHLVL - _P10K_NEST_SHLVL ))
+    fi
+  elif [[ $nest_context != :: || -n $TMUX || -n $ZELLIJ ]]; then
+    nest_level=1
+  else
+    nest_level=$(( SHLVL > 1 ? SHLVL - 1 : 0 ))
+  fi
+  export _P10K_NEST_CONTEXT=$nest_context _P10K_NEST_LEVEL=$nest_level _P10K_NEST_SHLVL=$SHLVL
+
   function prompt_shlvl() {
-    if [[ -n $TMUX ]]; then
-      local session_name
-      session_name=$(tmux display-message -p '#S' 2>/dev/null)
-      p10k segment -f 40 -i ""
-    else
-      local levels=('󰎨' '󰎫' '󰎲' '󰎯')
-      local idx=$(( SHLVL - 1 ))
-      if (( SHLVL > 1 && idx <= ${#levels} )); then
-        p10k segment -f 76 -i "${levels[$idx]}"
-      elif (( SHLVL > 5 )); then
-        p10k segment -f 76 -i '󰎨' -t "($SHLVL)"
-      fi
+    if (( _P10K_NEST_LEVEL == 1 )); then
+      p10k segment -f 40 -i ''
+    elif (( _P10K_NEST_LEVEL > 1 )); then
+      p10k segment -f 76 -i '' -t "$_P10K_NEST_LEVEL"
     fi
   }
 
