@@ -1,4 +1,4 @@
-// From folke/tokyonight.nvim, matching the version pinned in lazy-lock.json.
+// From folke/tokyonight.nvim, with white raised to the Moon Normal foreground.
 themes {
     tokyonight_moon {
         fg "#c8d3f5"
@@ -10,7 +10,7 @@ themes {
         blue "#82aaff"
         magenta "#c099ff"
         cyan "#86e1fc"
-        white "#828bb8"
+        white "#c8d3f5"
         orange "#ff966c"
     }
 }
