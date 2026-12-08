@@ -499,6 +499,8 @@ alias lt='ls --tree'
 
 alias d="lazydocker"
 
+alias zj="zellij"
+
 alias watch="viddy -d -n 1 --shell zsh"
 
 (( $+commands[lynx] )) && alias lynx="lynx -cfg=$HOME/.config/lynx/lynx.cfg -lss=$HOME/.config/lynx/lynx.lss"
