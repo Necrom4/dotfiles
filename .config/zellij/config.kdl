@@ -20,6 +20,13 @@
 keybinds preset="unlock-first" unlock="Ctrl Space" {
     normal {
         bind "Tab" { SwitchToMode "Tab"; }
+        // Show the user, host and local date/time without a permanent bar row.
+        bind "I" {
+            Run "sh" "-c" "zellij prompt notify \"$(id -un)@$(hostname)  $(date '+%X %x')\" --timeout 8s" {
+                background true
+            }
+            SwitchToMode "Locked"
+        }
     }
     session {
         bind "t" {
