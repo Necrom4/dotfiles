@@ -43,16 +43,16 @@ keybinds preset="unlock-first" unlock="Ctrl Space" {
 plugins {
     // Keep the built-in status-bar for mode hints; style the tab bar separately.
     tab-bar location="https://github.com/dj95/zjstatus/releases/download/v0.25.0/zjstatus.wasm" {
-        format_left "#[fg=#1b1d2b,bg=#c3e88d,bold]  {session} #[fg=#c3e88d,bg=#000000] {tabs}"
-        format_space "#[bg=#000000]"
-        tab_normal "#[fg=#3b4261,bg=#000000]#[fg=#c8d3f5,bg=#3b4261] {index}│{name} #[fg=#3b4261,bg=#000000]"
-        tab_active "#[fg=#82aaff,bg=#000000]#[fg=#1b1d2b,bg=#82aaff,bold] {index}│{name} #[fg=#82aaff,bg=#000000]"
-        tab_fullscreen_indicator "󰊓 "
-        tab_sync_indicator "󰓦 "
-        tab_normal_fullscreen "#[fg=#3b4261,bg=#000000]#[fg=#c8d3f5,bg=#3b4261] {index}│{name} {fullscreen_indicator}#[fg=#3b4261,bg=#000000]"
-        tab_active_fullscreen "#[fg=#82aaff,bg=#000000]#[fg=#1b1d2b,bg=#82aaff,bold] {index}│{name} {fullscreen_indicator}#[fg=#82aaff,bg=#000000]"
-        tab_normal_sync "#[fg=#3b4261,bg=#000000]#[fg=#c8d3f5,bg=#3b4261] {index}│{name} {sync_indicator}#[fg=#3b4261,bg=#000000]"
-        tab_active_sync "#[fg=#82aaff,bg=#000000]#[fg=#1b1d2b,bg=#82aaff,bold] {index}│{name} {sync_indicator}#[fg=#82aaff,bg=#000000]"
+        format_left "#[fg=#1b1d2b,bg=#c3e88d,bold]  {session} #[fg=#c3e88d]{tabs}"
+        format_space "#[bg=default]"
+        tab_normal "#[fg=#3b4261]#[fg=#c8d3f5,bg=#3b4261]{index}│{name}#[fg=#3b4261]"
+        tab_active "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name}#[fg=#82aaff]"
+        tab_fullscreen_indicator "󰊓"
+        tab_sync_indicator "󰓦"
+        tab_normal_fullscreen "#[fg=#3b4261]#[fg=#c8d3f5,bg=#3b4261]{index}│{name} {fullscreen_indicator}#[fg=#3b4261]"
+        tab_active_fullscreen "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name} {fullscreen_indicator}#[fg=#82aaff]"
+        tab_normal_sync "#[fg=#3b4261]#[fg=#c8d3f5,bg=#3b4261]{index}│{name} {sync_indicator}#[fg=#3b4261]"
+        tab_active_sync "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name} {sync_indicator}#[fg=#82aaff]"
         hide_frame_for_single_pane "false"
     }
     status-bar location="zellij:bars" {
