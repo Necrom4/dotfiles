@@ -44,7 +44,14 @@ plugins {
     // Keep the built-in status-bar for mode hints; style the tab bar separately.
     tab-bar location="https://github.com/dj95/zjstatus/releases/download/v0.25.0/zjstatus.wasm" {
         format_left "#[fg=#1b1d2b,bg=#c3e88d,bold]  {session} #[fg=#c3e88d]{tabs}"
+        format_right "#[fg=#3b4261]{command_identity}#[fg=#82aaff,bg=#3b4261]{command_clock}"
         format_space "#[bg=default]"
+        command_identity_command "sh -c \"printf '%s@%s' $(id -un) $(hostname)\""
+        command_identity_format "#[fg=#82aaff,bg=#3b4261] {stdout} "
+        command_identity_interval "0"
+        command_clock_command "date \"+%X %x\""
+        command_clock_format "#[fg=#1b1d2b,bg=#82aaff] {stdout} "
+        command_clock_interval "1"
         tab_normal "#[fg=#3b4261]#[fg=#c8d3f5,bg=#3b4261]{index}│{name}#[fg=#3b4261]"
         tab_active "#[fg=#82aaff]#[fg=#1b1d2b,bg=#82aaff,bold]{index}│{name}#[fg=#82aaff]"
         tab_fullscreen_indicator "󰊓"
