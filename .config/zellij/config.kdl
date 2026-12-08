@@ -19,13 +19,6 @@
 // available with Ctrl Space, o, w. Open this alternative with Ctrl Space, o, t.
 keybinds preset="unlock-first" unlock="Ctrl Space" {
     session {
-        // Show tmux-style user, host, time and date without occupying a row.
-        bind "I" {
-            Run "sh" "-c" "zellij prompt notify \"$(id -un)@$(hostname)  $(date '+%X %x')\" --timeout 8s" {
-                background true
-            }
-            SwitchToMode "Locked"
-        }
         bind "t" {
             LaunchOrFocusPlugin "https://github.com/laperlej/zellij-choose-tree/releases/download/v0.5.0/zellij-choose-tree.wasm" {
                 floating true
