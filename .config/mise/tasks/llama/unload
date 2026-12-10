@@ -1,0 +1,12 @@
+#!/bin/sh
+#MISE description="Unload a configured llama.cpp model"
+#USAGE arg "<model>" help="Model preset to unload"
+#USAGE complete "model" run="awk -F '[][]' '/^\\[.*\\]$/ && $2 != \"*\" { print $2 }' \"$HOME/.config/llama.cpp/models.ini\""
+set -eu
+
+payload=$(jq -n --arg model "$usage_model" '{model: $model}')
+server=${LLAMA_SERVER_URL:-http://127.0.0.1:18084}
+curl --fail-with-body --silent --show-error \
+  --header 'Content-Type: application/json' \
+  --data "$payload" "$server/models/unload"
+printf '\n'

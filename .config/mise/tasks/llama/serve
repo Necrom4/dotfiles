@@ -4,4 +4,4 @@ set -eu
 
 exec llama-server --models-preset "$HOME/.config/llama.cpp/models.ini" \
   --host 127.0.0.1 --port 18084 --no-ui --cors-origins localhost \
-  --models-max 1
+  --models-max 2
