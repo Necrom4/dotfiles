@@ -26,6 +26,20 @@
             "reasoningField": "reasoning_content",
             "maxTokensField": "max_tokens"
           },
+          "variants": [
+            {
+              "id": "off",
+              "body": {
+                "reasoning_effort": "none",
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "presence_penalty": 1.5
+              }
+            },
+            { "id": "low", "body": { "reasoning_effort": "low" } },
+            { "id": "high", "body": { "reasoning_effort": "high" } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } }
+          ],
           "limit": {
             "context": 65536,
             "output": 4096
