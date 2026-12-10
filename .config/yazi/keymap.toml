@@ -41,8 +41,6 @@ prepend_keymap = [
   { on = "7", run = "plugin relative-motions 7", desc = "Move in relative steps" },
   { on = "8", run = "plugin relative-motions 8", desc = "Move in relative steps" },
   { on = "9", run = "plugin relative-motions 9", desc = "Move in relative steps" },
-  # restore
-  { on = "u", run = "plugin restore", desc = "Restore last deleted files/folders" },
   # smart-enter
   { on = "l", run = "plugin smart-enter", desc = "Enter the child directory, or open the file" },
   # smart-filter
