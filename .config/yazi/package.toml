@@ -9,11 +9,6 @@ rev = "97fc4fe"
 hash = "87472b05a8c420100f6a2b9cde1e7746"
 
 [[plugin.deps]]
-use = "pirafrank/what-size"
-rev = "1cb456f"
-hash = "7699acf73a1079f8a4afef5cec84ce73"
-
-[[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
 rev = "97fc4fe"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
