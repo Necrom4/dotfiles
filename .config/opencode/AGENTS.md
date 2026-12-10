@@ -5,14 +5,14 @@ descriptions, write for a capable reader without this conversation's context.
 Before saving or publishing, review the text against the applicable rules below.
 Review it again if the underlying change or its scope changes.
 
-- Lead with the problem, behavior, or decision and why it matters. Include the
-  context needed to understand it before implementation details.
+- Lead with the problem, behavior, or decision. Include the context needed to
+  understand it before implementation details.
 - Use plain, direct language and be concise without omitting important facts,
   conditions, uncertainty, risks, or test results. Do not invent details.
 - Keep commits focused on one logical change. Commit unrelated changes
   separately, even when they are part of the same request.
-- In commit bodies, explain the non-obvious reason for the change. Describe
-  the change briefly, and omit consequences and details the reader can infer.
+- Omit the commit body when the subject explains the change. Otherwise, briefly
+  explain what changed without repeating the subject or adding inferable details.
   Prefer past tense for completed changes. Wrap body lines at 72 characters.
 - For issues, include relevant impact and reproduction details. For PRs, explain
   why the change is needed and mention meaningful changes and verification
