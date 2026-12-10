@@ -69,6 +69,9 @@ prepend_keymap = [
   # diff
   { on = "<c-d>", run = "shell --block -- nvim -d %s", desc = "Diff the selected files" },
   # YAZI
+  { on = [ "g", "v", "t" ], run = "arrow 0vp", desc = "Move to top of viewport" },
+  { on = [ "g", "v", "m" ], run = "arrow 50vp", desc = "Move to middle of viewport" },
+  { on = [ "g", "v", "b" ], run = "arrow 100vp", desc = "Move to bottom of viewport" },
 	{ on = "j", run = "arrow 1", desc = "Down" },
 	{ on = "k", run = "arrow -1", desc = "Up" },
 	{ on = "Q", run = "quit", desc = "Quit the process" },
