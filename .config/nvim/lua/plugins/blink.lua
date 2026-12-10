@@ -209,8 +209,8 @@ return {
 						opts = {
 							enable_in_context = function()
 								local curpos = vim.api.nvim_win_get_cursor(0)
-								local captures =
-									vim.treesitter.get_captures_at_pos(0, curpos[1] - 1, math.max(curpos[2] - 1, 0))
+								local row, col = curpos[1] - 1, math.max(curpos[2] - 1, 0)
+								local captures = vim.treesitter.get_captures(0, { row, col })
 								local in_spell_capture = false
 								for _, cap in ipairs(captures) do
 									if cap.capture == "spell" then
