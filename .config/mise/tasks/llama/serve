@@ -1,0 +1,7 @@
+#!/bin/sh
+#MISE description="Serve local llama.cpp models on demand"
+set -eu
+
+exec llama-server --models-preset "$HOME/.config/llama.cpp/models.ini" \
+  --host 127.0.0.1 --port 18084 --no-ui --cors-origins localhost \
+  --models-max 1
