@@ -13,6 +13,24 @@ vim.opt.foldnestmax = 6
 vim.opt.foldenable = true
 vim.opt.foldopen = "block,insert,jump,mark,percent,quickfix,search,tag,undo"
 
+if not vim.g.neovide and (vim.env.SSH_CONNECTION or vim.env.SSH_CLIENT or vim.env.TMUX) then
+	-- Yanky reads the register after a yank. Serve that read without querying the terminal.
+	local last_copy = { {}, "v" }
+	local send_to_clipboard = require("vim.ui.clipboard.osc52").copy("+")
+	local function copy(lines, regtype)
+		last_copy = { lines, regtype }
+		send_to_clipboard(lines)
+	end
+	local function paste()
+		return last_copy
+	end
+	vim.g.clipboard = {
+		name = "OSC 52",
+		copy = { ["+"] = copy, ["*"] = copy },
+		paste = { ["+"] = paste, ["*"] = paste },
+	}
+end
+
 -- Filetypes
 vim.filetype.add({
 	pattern = {
