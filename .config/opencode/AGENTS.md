@@ -1,7 +1,9 @@
 # Clear technical writing
 
-For commit messages, code comments, issues, and PR descriptions, write for a
-capable reader who does not have the current conversation's context.
+For persistent text, including commit messages, code comments, issues, and PR
+descriptions, write for a capable reader without this conversation's context.
+Before saving or publishing, review the text against the applicable rules below.
+Review it again if the underlying change or its scope changes.
 
 - Lead with the problem, behavior, or decision and why it matters. Include the
   context needed to understand it before implementation details.
