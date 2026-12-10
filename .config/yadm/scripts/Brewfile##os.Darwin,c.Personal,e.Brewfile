@@ -88,6 +88,8 @@ brew "lazyssh"
 brew "libqalculate"
 # YAML Parser
 brew "libyaml"
+# LLM inference in C/C++
+brew "llama.cpp"
 # Package manager for the Lua programming language
 brew "luarocks"
 # Swiss Army Knife for macOS
