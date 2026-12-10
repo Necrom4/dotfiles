@@ -284,6 +284,11 @@ zinit wait"0c" lucid for \
     blockf \
   zsh-users/zsh-completions
 
+# Use the client clipboard for vi-mode yanks in direct SSH and Mosh shells.
+if [[ -z ${TMUX:-} && -n ${SSH_CONNECTION:-}${SSH_CLIENT:-} ]]; then
+  export ZSH_CLIPBOARD_OSC52="${ZSH_CLIPBOARD_OSC52:-always}"
+fi
+
 # Deferred plugins
 zinit wait"1" lucid for \
   OMZL::clipboard.zsh \
