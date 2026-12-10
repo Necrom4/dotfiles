@@ -4,6 +4,36 @@
     "@ex-machina/opencode-anthropic-auth@2.0.0-next.3",
     "@plannotator/opencode@latest"
   ],
+  "providers": {
+    "llama-cpp": {
+      "name": "llama.cpp",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:18084/v1"
+      },
+      "models": {
+        "qwen4-35b-a3b-q3": {
+          "name": "Qwen4 35B-A3B-GGUF:UD-Q3_K_XL (unsloth)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content",
+            "maxTokensField": "max_tokens"
+          },
+          "limit": {
+            "context": 65536,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
   "mcp": {
     "servers": {
       "context7": {
