@@ -9,6 +9,8 @@ Review it again if the underlying change or its scope changes.
   context needed to understand it before implementation details.
 - Use plain, direct language and be concise without omitting important facts,
   conditions, uncertainty, risks, or test results. Do not invent details.
+- Keep commits focused on one logical change. Commit unrelated changes
+  separately, even when they are part of the same request.
 - In commit bodies, explain the non-obvious reason for the change. Describe
   the change briefly, and omit consequences and details the reader can infer.
   Prefer past tense for completed changes. Wrap body lines at 72 characters.
