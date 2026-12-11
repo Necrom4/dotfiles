@@ -6,6 +6,17 @@ return {
 		})
 	end,
 	keys = {
+		{
+			"p",
+			function()
+				local namespace = vim.api.nvim_create_namespace("nvim.multicursor")
+				local cursors = vim.api.nvim_buf_get_extmarks(0, namespace, 0, -1, { limit = 1 })
+				-- Native put keeps the per-cursor yanks even with unnamedplus.
+				return #cursors > 0 and "p" or "<Plug>(YankyPutAfter)"
+			end,
+			expr = true,
+			desc = "Put Text After Cursor",
+		},
 		{ "<leader>p", mode = { "n", "x" }, false },
 		{ ">p", false },
 		{ "<p", false },
