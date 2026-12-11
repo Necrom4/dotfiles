@@ -1,3 +1,13 @@
+# Git commits
+
+- Use Conventional Commits, including for yadm commits.
+- Keep commits focused on one logical change. Commit unrelated changes
+  separately, even when they are part of the same request. Commit independent
+  changes separately, even when they modify the same file.
+- Omit the commit body when the subject explains the change. Otherwise, briefly
+  explain what changed without repeating the subject or adding inferable details.
+  Prefer past tense for completed changes. Wrap body lines at 72 characters.
+
 # Clear technical writing
 
 For persistent text, including commit messages, code comments, issues, and PR
@@ -9,12 +19,6 @@ Review it again if the underlying change or its scope changes.
   understand it before implementation details.
 - Use plain, direct language and be concise without omitting important facts,
   conditions, uncertainty, risks, or test results. Do not invent details.
-- Keep commits focused on one logical change. Commit unrelated changes
-  separately, even when they are part of the same request. Commit independent
-  changes separately, even when they modify the same file.
-- Omit the commit body when the subject explains the change. Otherwise, briefly
-  explain what changed without repeating the subject or adding inferable details.
-  Prefer past tense for completed changes. Wrap body lines at 72 characters.
 - For issues, include relevant impact and reproduction details. For PRs, explain
   why the change is needed and mention meaningful changes and verification
   without narrating the diff.
