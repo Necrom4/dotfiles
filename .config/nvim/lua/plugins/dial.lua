@@ -52,4 +52,7 @@ return {
 		opts.groups.python = nil
 		opts.dials_by_ft.python = nil
 	end,
+	keys = {
+		{ "g<C-a>", false, mode = "n" },
+	},
 }
