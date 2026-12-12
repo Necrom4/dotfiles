@@ -7,15 +7,17 @@ Inspired by pedropombeiro/dotfiles .agents/skills/video-takeaways.
 import argparse
 import html
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+from urllib.parse import urlsplit
 
 
-def run(args):
-    result = subprocess.run(args, text=True, capture_output=True)
+def run(args, env):
+    result = subprocess.run(args, text=True, capture_output=True, env=env)
     if result.returncode:
         raise RuntimeError(result.stderr.strip() or "yt-dlp failed")
     return result.stdout
@@ -85,15 +87,40 @@ def normalize(path, automatic):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lang", help="Preferred caption language")
+    parser.add_argument("--tor", action="store_true", help="Use the local Tor SOCKS proxy")
     parser.add_argument("url", help="Video URL")
     args = parser.parse_args()
+
+    downloader = ["yt-dlp"]
+    env = None
+    if args.tor:
+        downloader += [
+            "--ignore-config", "--no-plugin-dirs", "--no-cache-dir",
+            "--no-remote-components", "--downloader", "native",
+            "--proxy", "socks5h://127.0.0.1:9050",
+            "--socket-timeout", "30", "--retries", "0", "--extractor-retries", "0",
+        ]
+        env = {key: value for key, value in os.environ.items() if not key.lower().endswith("_proxy")}
+
     try:
-        info = json.loads(run(["yt-dlp", "--dump-single-json", "--skip-download", "--no-playlist", "--", args.url]))
-        source, language = select_track(info, args.lang)
         with tempfile.TemporaryDirectory(prefix="video-summary-") as directory:
+            if args.tor:
+                url = urlsplit(args.url)
+                if url.scheme not in ("http", "https") or not url.hostname or url.username is not None:
+                    raise ValueError("Tor mode requires a public HTTP(S) URL without credentials.")
+                # Some subtitle formats fall back to FFmpeg, which cannot use a SOCKS proxy.
+                downloader += ["--ffmpeg-location", directory]
+            info = json.loads(run(
+                [*downloader, "--dump-single-json", "--skip-download", "--no-playlist", "--", args.url],
+                env,
+            ))
+            source, language = select_track(info, args.lang)
             flag = "--write-subs" if source == "manual" else "--write-auto-subs"
-            run(["yt-dlp", "--skip-download", "--no-playlist", flag, "--sub-langs", language,
-                 "--sub-format", "vtt", "-o", str(Path(directory) / "source.%(ext)s"), "--", args.url])
+            run(
+                [*downloader, "--skip-download", "--no-playlist", flag, "--sub-langs", language,
+                 "--sub-format", "vtt", "-o", str(Path(directory) / "source.%(ext)s"), "--", args.url],
+                env,
+            )
             files = list(Path(directory).glob("source*.vtt"))
             if not files:
                 raise RuntimeError("The selected caption track did not produce a VTT file.")
