@@ -12,6 +12,7 @@ local packages = {
 	"postgres-language-server",
 	"stylelint-language-server",
 	"superhtml",
+	"tinymist",
 	"vim-language-server",
 	"vint",
 	"yamlfmt",
