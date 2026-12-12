@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch captions as timestamped text for the video-summary skill.
+"""Fetch captions as timestamped text for the content-summary skill.
 
 Inspired by pedropombeiro/dotfiles .agents/skills/video-takeaways.
 """
