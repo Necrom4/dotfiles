@@ -1,0 +1,31 @@
+#!/bin/sh
+#MISE description="Serve a cached Splash model in the foreground"
+#USAGE arg "[model]" default="qwen4-35b-a3b-q3" help="Model preset to serve"
+#USAGE complete "model" run="for preset in \"${XDG_CONFIG_HOME:-$HOME/.config}\"/splash/models/*.sh; do [ -f \"$preset\" ] && basename \"$preset\" .sh; done"
+set -eu
+
+case "$usage_model" in
+    ''|*[!a-zA-Z0-9_-]*)
+        printf 'Invalid Splash model preset: %s\n' "$usage_model" >&2
+        exit 1
+        ;;
+esac
+
+preset="${XDG_CONFIG_HOME:-$HOME/.config}/splash/models/$usage_model.sh"
+if [ ! -r "$preset" ]; then
+    printf 'Splash model preset not found: %s\n' "$preset" >&2
+    exit 1
+fi
+
+hub_cache=${HF_HUB_CACHE:-${HF_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}/hub}
+. "$preset"
+
+if [ ! -r "$target" ] || [ ! -r "$draft/config.json" ] || [ ! -r "$draft/model.safetensors" ]; then
+    printf 'Splash preset %s requires these cached files:\n%s\n%s\n%s\n' \
+        "$usage_model" "$target" "$draft/config.json" "$draft/model.safetensors" >&2
+    exit 1
+fi
+
+exec splash-m1 serve --model "$model_id" --model-dir "$target" --draft-model "$draft" \
+    --host 127.0.0.1 --port 18085 --offline --language-only --max-context "$context" \
+    --max-concurrent-requests 1 --max-cache-disk 0

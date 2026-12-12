@@ -1,0 +1,7 @@
+#!/bin/sh
+#MISE description="Release Splash model weights without stopping the server"
+set -eu
+
+curl --fail-with-body --silent --show-error --max-time 30 \
+    --request POST http://127.0.0.1:18085/v1/memory/release
+printf '\n'
