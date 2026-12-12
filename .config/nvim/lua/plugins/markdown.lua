@@ -199,7 +199,7 @@ return {
 		keys = {
 			{
 				"<leader>cp",
-				ft = { "markdown", "mermaid" },
+				ft = "markdown",
 				"<cmd>MdKite toggle<cr>",
 				desc = "Markdown Preview",
 			},

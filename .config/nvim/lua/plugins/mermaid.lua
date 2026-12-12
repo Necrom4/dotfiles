@@ -1,6 +1,14 @@
 return {
 	"kevalin/mermaid.nvim",
 	dependencies = { "nvim-treesitter/nvim-treesitter" },
+	keys = {
+		{
+			"<leader>cp",
+			ft = "mermaid",
+			"<cmd>MermaidPreview<cr>",
+			desc = "Mermaid Preview",
+		},
+	},
 	opts = {
 		lint = {
 			enabled = true,
