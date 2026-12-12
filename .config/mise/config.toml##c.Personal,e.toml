@@ -123,6 +123,11 @@ rust = "latest"
 "cargo:Kohei-Wada/ttymap" = "latest"
 "cargo:mezura" = "latest"
 "github:backnotprop/plannotator" = "latest"
+"github:paperniuk/splash" = { version = "1.8.0-m1", asset_pattern = "splash-*-arm64-macos26.tar.gz", postinstall = '''
+set -eu
+mkdir -p "$MISE_TOOL_INSTALL_PATH/bin"
+printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../python/bin/python3" "$(dirname "$0")/../install/launcher.py" "$@"' > "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"
+chmod +x "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"''' }
 
 [settings]
 env_shell_expand = true
