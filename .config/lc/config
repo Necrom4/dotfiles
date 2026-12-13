@@ -1,0 +1,93 @@
+[models]
+  default = primary
+
+  [[primary]]
+    backend = openai
+    base_url = http://localhost:1234/v1
+    model = local-model
+    api_key =
+    sysprompt = system.jinja
+    vision = yes
+    temperature = 0.7
+    max_tokens = 32768
+    context_limit = 200000
+    context_shift_factor = 0.35
+
+# Add more model configurations as needed:
+# [[fast-model]]
+#   backend = openai
+#   base_url = http://localhost:1234/v1
+#   model = glm4-flash
+#   temperature = 0.3
+#   max_tokens = 8192
+
+[toolkits]
+  # You can selectively enable built-in tools
+  builtin = filesystem, shell, cryptography
+
+  # And add additional, custom tool loading
+  # directories in addition to the defaults.
+  directories =
+
+[resolvers]
+  # You can selectively enable built-in resolvers
+  builtin = environment, filesystem, system
+
+  # And add additional, custom resolver loading
+  # directories in addition to the defaults.
+  directories =
+
+[skills]
+  # Pinned skills are fully loaded on session
+  # initialization, and injected into the
+  # system prompt. Also doesn't require pre-
+  # execution skill load (already available).
+  pinned =
+
+  # You can add additional skill loading
+  # directories in addition to the defaults.
+  directories =
+
+[loading]
+  # You can control skill and tool loading
+  # behaviour defaults.
+  user_skills = yes
+  user_tools = yes
+  user_quirks = yes
+
+  # Project tools and skills look for a
+  # local .lc folder in the current working
+  # directory, and load from here if available
+  # and enabled.
+  project_skills = no
+  project_tools = no
+
+[session]
+  # Interactive-mode editor history can be
+  # global or per-session.
+  global_history = yes
+
+  # You can define whether to persist sessions
+  # for later resumption
+  persistence = yes
+
+  # Sessions are locked during execution, and
+  # unlock once current execution finishes.
+  # If a session remains locked for longer
+  # than this timeout, for example due to a
+  # crash, it will be unlocked automatically.
+  lock_timeout = 10800
+
+[display]
+  # Pretty self-explanatory
+  show_reasoning = no
+  stream_output = yes
+  render_markdown = yes
+
+[stdin]
+  # Truncation limits for piped data.
+  max_text_bytes = 16384
+  max_binary_bytes = 512
+
+[logging]
+  level = 4
