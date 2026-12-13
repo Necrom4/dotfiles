@@ -232,3 +232,38 @@
     recursive_prs = no
     announces_from_internal = yes
     announces_to_internal = no
+    name = rns.sofia
+    selected_interface_mode = 1
+    configured_bitrate = None
+    target_host = 193.193.182.147
+  [[rns.derps.me]]
+    type = BackboneInterface
+    interface_enabled = true
+    remote = rns.derps.me
+    target_port = 34242
+    bootstrap_only = no
+    recursive_prs = no
+    announces_from_internal = yes
+    announces_to_internal = no
+    name = rns.derps.me
+    selected_interface_mode = 1
+    configured_bitrate = None
+    target_host = rns.derps.me
+  [[brn.ch.thunderhost.net]]
+    type = BackboneInterface
+    interface_enabled = true
+    remote = brn.ch.thunderhost.net
+    target_port = 4242
+    bootstrap_only = no
+    recursive_prs = no
+    announces_from_internal = yes
+    announces_to_internal = no
+  [[Bern IPv4]]
+    type = BackboneInterface
+    interface_enabled = true
+    remote = 45.59.114.96
+    target_port = 7822
+    bootstrap_only = no
+    recursive_prs = no
+    announces_from_internal = yes
+    announces_to_internal = no
