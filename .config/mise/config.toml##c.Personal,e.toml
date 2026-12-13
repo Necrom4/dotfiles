@@ -1,6 +1,12 @@
 [env]
 BREWFILE = "$HOME/.config/yadm/scripts/Brewfile"
 MEZURA_DATA_DIR = "$HOME/.local/share/mezura"
+MESHCHAT_STORAGE_DIR = "$HOME/.reticulum-meshchatx"
+MESHCHAT_RETICULUM_CONFIG_DIR = "$HOME/.reticulum"
+MESHCHAT_HEADLESS = "1"
+MESHCHAT_HOST = "127.0.0.1"
+MESHCHAT_PORT = "9337"
+MESHCHAT_NO_HTTPS = "1"
 
 # [hooks]
 # enter = """
@@ -112,7 +118,6 @@ quiet = true
 "gem:rake" = "latest"
 go = "latest"
 node = "latest"
-"pipx:nomadnet" = "latest"
 ruby = "latest"
 uv = "latest"
 "gem:rspec" = "latest"
@@ -128,6 +133,7 @@ set -eu
 mkdir -p "$MISE_TOOL_INSTALL_PATH/bin"
 printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../python/bin/python3" "$(dirname "$0")/../install/launcher.py" "$@"' > "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"
 chmod +x "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"''' }
+"pipx:reticulum-meshchatx" = "latest"
 
 [settings]
 env_shell_expand = true
