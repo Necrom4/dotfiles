@@ -20,4 +20,12 @@ EOF
 
 launchctl unload "$PLIST" 2>/dev/null
 launchctl load "$PLIST"
+
+cat <<'EOF'
+One-time setup on each Mac: allow /bin/bash in System Settings →
+Privacy & Security → Input Monitoring. Click +, press Command-Shift-G,
+enter /bin/bash, and make sure its toggle is on.
+Then sign out and back in to apply the key swap.
+EOF
+
 bash "$HOME/.config/yadm/scripts/keyremap.sh"
