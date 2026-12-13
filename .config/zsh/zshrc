@@ -502,6 +502,8 @@ alias ll='ls -la --total-size'
 alias la='ls -a'
 alias lt='ls --tree'
 
+alias rmi='rm -rf -Iv'
+
 alias d="lazydocker"
 
 (( $+commands[zellij] )) && alias zj="zellij"
