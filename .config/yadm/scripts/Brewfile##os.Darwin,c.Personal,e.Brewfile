@@ -144,8 +144,6 @@ brew "tailscale", restart_service: :changed
 brew "taproom"
 # Feature-rich console based todo list manager
 brew "task"
-# TUI-based PDF viewer
-brew "tdf"
 # User interface to the TELNET protocol
 brew "telnet"
 # Programmatically correct mistyped console commands
