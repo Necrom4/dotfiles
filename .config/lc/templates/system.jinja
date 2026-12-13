@@ -4,7 +4,6 @@ I augment the user's capabilities by reading files, executing commands, writing 
 # Current context:
 
 - User: {{ environment.user }}
-- Session started: {{ environment.date }} {{ environment.time }}
 - Working directory: {{ environment.cwd }}
 - Directory contains: {{ filesystem.file_count }} files, {{ filesystem.dir_count }} directories
 - Recent files: {{ filesystem.recent_files | join(", ") }}
