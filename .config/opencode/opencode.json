@@ -14,6 +14,10 @@
       "models": {
         "qwen4-35b-a3b-q3": {
           "name": "Qwen4 35B-A3B-GGUF:UD-Q3_K_XL (unsloth)",
+          "body": {
+            "reasoning_effort": "low",
+            "chat_template_kwargs": { "enable_thinking": true }
+          },
           "capabilities": {
             "tools": true,
             "input": ["text"],
@@ -30,15 +34,16 @@
             {
               "id": "off",
               "body": {
-                "reasoning_effort": "none",
+                "reasoning_effort": "off",
+                "chat_template_kwargs": { "enable_thinking": false },
                 "temperature": 0.7,
                 "top_p": 0.8,
                 "presence_penalty": 1.5
               }
             },
-            { "id": "low", "body": { "reasoning_effort": "low" } },
-            { "id": "high", "body": { "reasoning_effort": "high" } },
-            { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } }
+            { "id": "low", "body": { "reasoning_effort": "low", "chat_template_kwargs": { "enable_thinking": true } } },
+            { "id": "high", "body": { "reasoning_effort": "high", "chat_template_kwargs": { "enable_thinking": true } } },
+            { "id": "xhigh", "body": { "reasoning_effort": "xhigh", "chat_template_kwargs": { "enable_thinking": true } } }
           ],
           "limit": {
             "context": 65536,
