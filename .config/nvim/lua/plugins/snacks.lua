@@ -91,6 +91,27 @@ return {
 				silent = true,
 			},
 			{
+				"<leader>ni",
+				function()
+					vim.api.nvim_put({ os.date("%Y-%m-%d") }, "c", true, true)
+				end,
+				desc = "Insert date",
+			},
+			{
+				"<leader>nI",
+				function()
+					vim.api.nvim_put({ os.date("%H:%M") }, "c", true, true)
+				end,
+				desc = "Insert time",
+			},
+			{
+				"<leader>nD",
+				function()
+					require("utils.datetime_picker").open()
+				end,
+				desc = "Choose date/time",
+			},
+			{
 				"<leader>sc",
 				function()
 					Snacks.picker.commands()
