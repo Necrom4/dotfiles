@@ -32,7 +32,7 @@ return {
 			desc = "Dismiss Notifications",
 		},
 		{
-			"<leader>fn",
+			"<leader>fN",
 			function()
 				require("noice").cmd("pick")
 			end,
