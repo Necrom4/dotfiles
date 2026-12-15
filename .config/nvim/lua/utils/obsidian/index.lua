@@ -99,35 +99,48 @@ function M.build(root, notes)
 			end
 		end
 	end
+	function graph.resolve(node, link, strict)
+		local target = vim.trim(link.target or "")
+		if target == "" or target:match("^%a[%w+.-]*:") then
+			return
+		end
+		if strict and link.wiki and not target:find("/", 1, true) and #(lookup[key(target)] or {}) > 1 then
+			return nil, "ambiguous"
+		end
+		local relative = vim.fs.normalize(vim.fs.dirname(node.rel) .. "/" .. target)
+		local exact = target:gsub("^/", "")
+		local dest = graph.by_path[root .. "/" .. (exact:lower():match("%.md$") and exact or exact .. ".md")]
+		local local_dest = graph.by_path[root .. "/" .. (relative:lower():match("%.md$") and relative or relative .. ".md")]
+		if strict and link.wiki and target:find("/", 1, true) then
+			if target:match("^%.%.?/") then
+				return local_dest
+			end
+			return dest
+		end
+		if not link.wiki or target:match("^%.") or not target:find("/", 1, true) then
+			dest = local_dest or dest
+		else
+			dest = dest or local_dest
+		end
+		if not dest and link.wiki then
+			local candidates = lookup[key(target)] or {}
+			if #candidates == 1 then
+				dest = candidates[1]
+			end
+		end
+		return dest
+	end
 	local seen = {}
 	for _, node in ipairs(notes) do
 		for _, link in ipairs(node.links) do
-			local target = vim.trim(link.target or "")
-			if target ~= "" and not target:match("^%a[%w+.-]*:") then
-				local relative = vim.fs.normalize(vim.fs.dirname(node.rel) .. "/" .. target)
-				local exact = target:gsub("^/", "")
-				local dest = graph.by_path[root .. "/" .. (exact:lower():match("%.md$") and exact or exact .. ".md")]
-				local local_dest =
-					graph.by_path[root .. "/" .. (relative:lower():match("%.md$") and relative or relative .. ".md")]
-				if not link.wiki or target:match("^%.") or not target:find("/", 1, true) then
-					dest = local_dest or dest
-				else
-					dest = dest or local_dest
-				end
-				if not dest and link.wiki then
-					local candidates = lookup[key(target)] or {}
-					if #candidates == 1 then
-						dest = candidates[1]
-					end
-				end
-				if dest and dest ~= node then
-					local edge_key = node.path < dest.path and node.path .. "\0" .. dest.path or dest.path .. "\0" .. node.path
-					if not seen[edge_key] then
-						seen[edge_key] = true
-						table.insert(graph.edges, { node, dest })
-						node.neighbors[dest], dest.neighbors[node] = true, true
-						node.degree, dest.degree = node.degree + 1, dest.degree + 1
-					end
+			local dest = graph.resolve(node, link)
+			if dest and dest ~= node then
+				local edge_key = node.path < dest.path and node.path .. "\0" .. dest.path or dest.path .. "\0" .. node.path
+				if not seen[edge_key] then
+					seen[edge_key] = true
+					table.insert(graph.edges, { node, dest })
+					node.neighbors[dest], dest.neighbors[node] = true, true
+					node.degree, dest.degree = node.degree + 1, dest.degree + 1
 				end
 			end
 		end
@@ -159,10 +172,19 @@ function M.scan(root, done, cancelled)
 				if ok then
 					local links, meta = M.parse(lines)
 					local rel = path:sub(#root + 2)
-					table.insert(
-						notes,
-						{ path = path, rel = rel, label = stem(vim.fs.basename(rel)), links = links, meta = meta }
-					)
+					local heading
+					for _, line in ipairs(lines) do
+						heading = line:match("^#%s+(.+)%s*$")
+						if heading then break end
+					end
+					table.insert(notes, {
+						path = path,
+						rel = rel,
+						label = stem(vim.fs.basename(rel)),
+						heading = heading,
+						links = links,
+						meta = meta,
+					})
 				else
 					table.insert(warnings, path)
 				end

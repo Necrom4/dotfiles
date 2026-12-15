@@ -98,6 +98,14 @@ return {
 		{ "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Note backlinks" },
 		{ "<leader>np", "<cmd>Obsidian properties status<cr>", desc = "Tasks by status" },
 		{
+			"<leader>nt",
+			function()
+				local root = tostring(require("obsidian.api").resolve_workspace_dir())
+				require("utils.obsidian.task_queue").open(root)
+			end,
+			desc = "Next actions",
+		},
+		{
 			"<leader>nT",
 			function()
 				vim.ui.input({ prompt = "Task title: " }, function(title)
