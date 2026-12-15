@@ -19,6 +19,7 @@ return {
 
 		return {
 			legacy_commands = false, -- this will be removed in 4.0.0
+			picker = { name = "snacks.picker" },
 			note_id_func = function(title, dir)
 				if title and vim.trim(title) ~= "" then
 					return vim.trim(title)
@@ -68,5 +69,8 @@ return {
 			desc = "Open notes",
 		},
 		{ "<leader>nN", "<cmd>Obsidian new<cr>", desc = "New note" },
+		{ "<leader>fn", "<cmd>Obsidian quick_switch<cr>", desc = "Find vault note" },
+		{ "<leader>sn", "<cmd>Obsidian search<cr>", desc = "Search notes" },
+		{ "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Note backlinks" },
 	},
 }
