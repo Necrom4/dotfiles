@@ -21,6 +21,9 @@ return {
 			legacy_commands = false, -- this will be removed in 4.0.0
 			templates = {
 				folder = vim.fn.stdpath("config") .. "/obsidian/templates",
+				customizations = {
+					Task = { notes_subdir = "Tasks" },
+				},
 			},
 			daily_notes = {
 				date_format = "YYYY-MM-DD",
@@ -93,5 +96,19 @@ return {
 		{ "<leader>fn", "<cmd>Obsidian quick_switch<cr>", desc = "Find vault note" },
 		{ "<leader>sn", "<cmd>Obsidian search<cr>", desc = "Search notes" },
 		{ "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Note backlinks" },
+		{
+			"<leader>nT",
+			function()
+				vim.ui.input({ prompt = "Task title: " }, function(title)
+					if title and vim.trim(title) ~= "" then
+						title = vim.trim(title)
+						require("obsidian.actions").new_from_template(title, "Task", function(note)
+							note:open({ sync = true })
+						end)
+					end
+				end)
+			end,
+			desc = "New task note",
+		},
 	},
 }
