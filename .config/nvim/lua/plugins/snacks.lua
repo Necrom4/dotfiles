@@ -91,6 +91,13 @@ return {
 				silent = true,
 			},
 			{
+				"<leader>cD",
+				function()
+					require("utils.datetime_picker").open()
+				end,
+				desc = "Choose date/time",
+			},
+			{
 				"<leader>sc",
 				function()
 					Snacks.picker.commands()
