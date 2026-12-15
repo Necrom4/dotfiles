@@ -19,6 +19,14 @@ return {
 
 		return {
 			legacy_commands = false, -- this will be removed in 4.0.0
+			templates = {
+				folder = vim.fn.stdpath("config") .. "/obsidian/templates",
+			},
+			daily_notes = {
+				date_format = "YYYY-MM-DD",
+				template = "Daily",
+				default_tags = { "daily-notes" },
+			},
 			picker = { name = "snacks.picker" },
 			note_id_func = function(title, dir)
 				if title and vim.trim(title) ~= "" then
@@ -69,6 +77,8 @@ return {
 			desc = "Open notes",
 		},
 		{ "<leader>nN", "<cmd>Obsidian new<cr>", desc = "New note" },
+		{ "<leader>nd", "<cmd>Obsidian today<cr>", desc = "Today's note" },
+		{ "<leader>ny", "<cmd>Obsidian today -1<cr>", desc = "Yesterday's note" },
 		{ "<leader>fn", "<cmd>Obsidian quick_switch<cr>", desc = "Find vault note" },
 		{ "<leader>sn", "<cmd>Obsidian search<cr>", desc = "Search notes" },
 		{ "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Note backlinks" },
