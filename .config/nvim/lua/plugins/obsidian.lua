@@ -96,6 +96,7 @@ return {
 		{ "<leader>fn", "<cmd>Obsidian quick_switch<cr>", desc = "Find vault note" },
 		{ "<leader>sn", "<cmd>Obsidian search<cr>", desc = "Search notes" },
 		{ "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Note backlinks" },
+		{ "<leader>np", "<cmd>Obsidian properties status<cr>", desc = "Tasks by status" },
 		{
 			"<leader>nT",
 			function()
