@@ -53,6 +53,19 @@ return {
 	end,
 	cmd = { "Obsidian" },
 	keys = {
+		{
+			"<leader>nn",
+			function()
+				local root = tostring(require("obsidian.api").resolve_workspace_dir())
+				local path = vim.fs.joinpath(root, "Notes.md")
+				local lowercase = vim.fs.joinpath(root, "notes.md")
+				if vim.fn.filereadable(path) == 0 and vim.fn.filereadable(lowercase) == 1 then
+					path = lowercase
+				end
+				vim.cmd.edit({ args = { path } })
+			end,
+			desc = "Open notes",
+		},
 		{ "<leader>n<leader>", "<cmd>Obsidian<cr>", desc = "Obsidian" },
 	},
 }
