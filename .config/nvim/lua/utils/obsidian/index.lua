@@ -14,6 +14,14 @@ local function decode(value)
 	end))
 end
 
+function M.display_name(node)
+	local id = node.meta.id
+	if (type(id) == "string" or type(id) == "number") and vim.trim(tostring(id)) ~= "" then
+		return tostring(id)
+	end
+	return node.label
+end
+
 local function frontmatter_end(lines)
 	if lines[1] ~= "---" then
 		return

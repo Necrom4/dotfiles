@@ -33,6 +33,8 @@ local ok, err = xpcall(function()
 	end
 	local a = node("A.md", { "[[B]] [[Bee]] [[unique-id]] [C](folder/C.md) [[B#x]] [[Missing]] ![[image.png]]" })
 	local b = node("B.md", { "[[A]]" }, { aliases = { "Bee" }, id = "unique-id" })
+	eq(index.display_name(b), "unique-id", "Graph labels use note IDs")
+	eq(index.display_name(a), "A.md", "Graph labels fall back to the filename")
 	local c = node("folder/C.md", { "[A](../A.md)" })
 	local graph = index.build(root, { a, b, c })
 	eq(#graph.edges, 2, "Resolve aliases, IDs, relative links; deduplicate")

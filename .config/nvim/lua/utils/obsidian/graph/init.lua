@@ -253,7 +253,7 @@ local function render(s)
 				put(x, y, n == selected and "◆" or "●", hl)
 				local last = x
 				if (s.labels or n == selected) and y + 1 < s.height then
-					local label = clipped(n.label, math.min(30, s.width))
+					local label = clipped(index.display_name(n), math.min(30, s.width))
 					local width = vim.fn.strdisplaywidth(label)
 					local left = math.max(1, math.min(s.width - width + 1, x - math.floor((width - 1) / 2)))
 					table.insert(labels, { x = left, y = y + 1, width = width, text = label, hl = hl, node = n })
@@ -552,7 +552,10 @@ local function mappings(s)
 				if type(aliases) == "string" then
 					aliases = { aliases }
 				end
-				return n.rel .. (type(aliases) == "table" and #aliases > 0 and " [" .. table.concat(aliases, ", ") .. "]" or "")
+				return index.display_name(n)
+					.. " — "
+					.. n.rel
+					.. (type(aliases) == "table" and #aliases > 0 and " [" .. table.concat(aliases, ", ") .. "]" or "")
 			end,
 		}, function(node)
 			if node and alive(s) then
