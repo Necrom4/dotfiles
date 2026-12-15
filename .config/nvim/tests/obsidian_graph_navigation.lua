@@ -1,5 +1,5 @@
 vim.opt.rtp:prepend(vim.fn.getcwd())
-local navigation = require("obsidian_graph.navigation")
+local navigation = require("utils.obsidian.graph.navigation")
 local origin = { x = 0, y = 0 }
 local left = { x = -20, y = 0 }
 local right = { x = 20, y = 0 }

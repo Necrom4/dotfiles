@@ -48,7 +48,7 @@ return {
 	end,
 	config = function(_, opts)
 		require("obsidian").setup(opts)
-		require("obsidian_graph").setup()
+		require("utils.obsidian.graph").setup()
 	end,
 	cmd = { "Obsidian" },
 	keys = {

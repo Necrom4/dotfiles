@@ -13,7 +13,7 @@ end
 commands.show_menu({ range = 0 })
 picker.select = original_select
 assert(vim.tbl_contains(choices, "graph"), "Graph offered by Obsidian picker")
-local graph = require("obsidian_graph")
+local graph = require("utils.obsidian.graph")
 local original_open, called = graph.open, false
 graph.open = function()
 	called = true

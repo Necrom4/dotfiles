@@ -1,8 +1,8 @@
 local M = {}
 local api = vim.api
-local index = require("obsidian_graph.index")
-local layout = require("obsidian_graph.layout")
-local navigation = require("obsidian_graph.navigation")
+local index = require("utils.obsidian.index")
+local layout = require("utils.obsidian.graph.layout")
+local navigation = require("utils.obsidian.graph.navigation")
 local ns = api.nvim_create_namespace("obsidian_graph")
 local active
 

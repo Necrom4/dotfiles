@@ -15,7 +15,7 @@ local ok, err = xpcall(function()
 		local cwd, root = ...
 		vim.opt.rtp:prepend(cwd)
 		vim.o.mouse = "a"
-		_G.graph = require("obsidian_graph").open({root=root})
+		_G.graph = require("utils.obsidian.graph").open({root=root})
 	]],
 		{ vim.fn.getcwd(), root }
 	)

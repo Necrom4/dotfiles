@@ -1,7 +1,7 @@
 -- Run: nvim --headless -u NONE -l tests/obsidian_graph.lua
 vim.opt.rtp:prepend(vim.fn.getcwd())
-local index = require("obsidian_graph.index")
-local layout = require("obsidian_graph.layout")
+local index = require("utils.obsidian.index")
+local layout = require("utils.obsidian.graph.layout")
 local root = "/tmp/opencode/obsidian-graph-test-" .. tostring(vim.uv.hrtime())
 vim.fn.mkdir(root .. "/folder", "p")
 vim.fn.mkdir(root .. "/.hidden", "p")
@@ -86,7 +86,7 @@ local ok, err = xpcall(function()
 	assert(unsaved.by_path[root .. "/A.md"].neighbors[unsaved.by_path[root .. "/folder/C.md"]], "Include unsaved buffers")
 	vim.api.nvim_set_current_buf(buf)
 	local origin = vim.api.nvim_get_current_win()
-	local ui = require("obsidian_graph")
+	local ui = require("utils.obsidian.graph")
 	local s = ui.open({ root = root, local_view = true })
 	assert(
 		vim.wait(5000, function()

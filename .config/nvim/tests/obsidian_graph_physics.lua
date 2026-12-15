@@ -1,5 +1,5 @@
 vim.opt.rtp:prepend(vim.fn.getcwd())
-local layout = require("obsidian_graph.layout")
+local layout = require("utils.obsidian.graph.layout")
 local a, b, c = { x = -32, y = 0 }, { x = 0, y = 0 }, { x = 32, y = 0 }
 local graph = { nodes = { a, b, c }, edges = { { a, b }, { b, c } } }
 layout.seed(graph)
