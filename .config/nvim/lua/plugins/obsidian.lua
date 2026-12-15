@@ -53,6 +53,6 @@ return {
 	end,
 	cmd = { "Obsidian" },
 	keys = {
-		{ "<leader>fo", "<cmd>Obsidian<cr>", desc = "Obsidian" },
+		{ "<leader>n<leader>", "<cmd>Obsidian<cr>", desc = "Obsidian" },
 	},
 }
