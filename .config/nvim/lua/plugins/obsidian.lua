@@ -53,6 +53,7 @@ return {
 	end,
 	cmd = { "Obsidian" },
 	keys = {
+		{ "<leader>n<leader>", "<cmd>Obsidian<cr>", desc = "Obsidian" },
 		{
 			"<leader>nn",
 			function()
@@ -66,6 +67,6 @@ return {
 			end,
 			desc = "Open notes",
 		},
-		{ "<leader>n<leader>", "<cmd>Obsidian<cr>", desc = "Obsidian" },
+		{ "<leader>nN", "<cmd>Obsidian new<cr>", desc = "New note" },
 	},
 }
