@@ -1,4 +1,5 @@
 local M = {}
+local index = require("utils.obsidian.index")
 
 local values = {
 	status = { "inbox", "todo", "active", "backlog", "waiting", "done", "canceled" },
@@ -14,18 +15,11 @@ function M:get_completions(ctx, callback)
 		callback({ items = {}, is_incomplete_forward = true })
 		return
 	end
-	local lines = vim.api.nvim_buf_get_lines(ctx.bufnr, 0, ctx.cursor[1], false)
 	local prefix = ctx.line:sub(1, ctx.cursor[2])
 	local field, partial = prefix:match("^%s*([%w_]+):%s*([%w_]*)$")
-	if lines[1] ~= "---" or not values[field] then
+	if not values[field] or not index.in_frontmatter(ctx.bufnr, ctx.cursor[1] - 1) then
 		callback({ items = {}, is_incomplete_forward = true })
 		return
-	end
-	for i = 2, #lines - 1 do
-		if lines[i] == "---" or lines[i] == "..." then
-			callback({ items = {}, is_incomplete_forward = true })
-			return
-		end
 	end
 	local items = {}
 	for _, value in ipairs(values[field]) do

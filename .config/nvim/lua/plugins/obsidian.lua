@@ -74,20 +74,15 @@ return {
 		require("obsidian").setup(opts)
 		local completion = require("obsidian.completion.util")
 		local excluded = completion.trigger_is_excluded
+		local index = require("utils.obsidian.index")
 		completion.trigger_is_excluded = function(request, start_col, end_col)
 			if request.bufnr and request.line and vim.bo[request.bufnr].filetype == "markdown" then
-				local lines = vim.api.nvim_buf_get_lines(request.bufnr, 0, request.line + 1, false)
-				local line = lines[#lines] or ""
+				local line = vim.api.nvim_buf_get_lines(request.bufnr, request.line, request.line + 1, false)[1] or ""
 				local before = line:sub(1, start_col)
 				if
-					lines[1] == "---"
-					and (before:match('^%s*[%w_-]+:%s*"[^"]*$') or before:match('^%s*%-%s*"[^"]*$'))
+					(before:match('^%s*[%w_-]+:%s*"[^"]*$') or before:match('^%s*%-%s*"[^"]*$'))
+					and index.in_frontmatter(request.bufnr, request.line)
 				then
-					for i = 2, #lines do
-						if lines[i] == "---" or lines[i] == "..." then
-							return excluded(request, start_col, end_col)
-						end
-					end
 					return false
 				end
 			end
@@ -130,8 +125,8 @@ return {
 			"<leader>nT",
 			function()
 				vim.ui.input({ prompt = "Task title: " }, function(title)
-					if title and vim.trim(title) ~= "" then
-						title = vim.trim(title)
+					title = vim.trim(title or "")
+					if title ~= "" then
 						require("obsidian.actions").new_from_template(title, "Task", function(note)
 							note:open({ sync = true })
 						end)

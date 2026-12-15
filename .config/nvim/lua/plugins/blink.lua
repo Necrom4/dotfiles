@@ -1,3 +1,7 @@
+local function inside_wiki_link(buf, line, col)
+	return vim.bo[buf].filetype == "markdown" and line:sub(1, col):match("%[%[[^%]]*$") ~= nil
+end
+
 return {
 	{
 		"MattiasMTS/cmp-dbee",
@@ -94,11 +98,8 @@ return {
 				-- Spell sources are available in every filetype, but their providers
 				-- remain disabled until spelling is toggled on with <leader>us.
 				default = function()
-					if vim.bo.filetype == "markdown" then
-						local line = vim.api.nvim_get_current_line():sub(1, vim.api.nvim_win_get_cursor(0)[2])
-						if line:match("%[%[[^%]]*$") then
-							return { "lsp" }
-						end
+					if inside_wiki_link(0, vim.api.nvim_get_current_line(), vim.api.nvim_win_get_cursor(0)[2]) then
+						return { "lsp" }
 					end
 					local base = {
 						"buffer",
@@ -194,9 +195,7 @@ return {
 					lsp = {
 						score_offset = 950,
 						transform_items = function(ctx, items)
-							if vim.bo[ctx.bufnr].filetype ~= "markdown"
-								or not ctx.line:sub(1, ctx.cursor[2]):match("%[%[[^%]]*$")
-							then
+							if not inside_wiki_link(ctx.bufnr, ctx.line, ctx.cursor[2]) then
 								return items
 							end
 							return vim.tbl_filter(function(item)
@@ -207,7 +206,7 @@ return {
 					},
 					task_metadata = {
 						name = "Task metadata",
-						module = "utils.task_completion",
+						module = "utils.obsidian.task_completion",
 						score_offset = 2000,
 					},
 					path = { score_offset = 900 },

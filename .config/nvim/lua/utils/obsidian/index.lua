@@ -14,26 +14,38 @@ local function decode(value)
 	end))
 end
 
--- Ignore examples in fenced/inline code and HTML comments, not just raw regex matches.
+local function frontmatter_end(lines)
+	if lines[1] ~= "---" then
+		return
+	end
+	for i = 2, #lines do
+		if lines[i] == "---" or lines[i] == "..." then
+			return i
+		end
+	end
+end
+
+function M.in_frontmatter(buf, row)
+	local lines = vim.api.nvim_buf_get_lines(buf, 0, row + 1, false)
+	return lines[1] == "---" and not frontmatter_end(lines)
+end
+
+-- Ignore examples in fenced/inline code and HTML comments.
 function M.parse(lines)
-	local links, meta, start = {}, {}, 1
-	if lines[1] == "---" then
-		for i = 2, #lines do
-			if lines[i] == "---" or lines[i] == "..." then
-				local ok, yaml = pcall(require, "obsidian.yaml")
-				if ok then
-					local success, value = pcall(yaml.loads, table.concat(lines, "\n", 2, i - 1))
-					if success and type(value) == "table" then
-						meta = value
-					end
-				end
-				start = i + 1
-				break
+	local links, meta = {}, {}
+	local finish = frontmatter_end(lines)
+	if finish then
+		local ok, yaml = pcall(require, "obsidian.yaml")
+		if ok then
+			local success, value = pcall(yaml.loads, table.concat(lines, "\n", 2, finish - 1))
+			if success and type(value) == "table" then
+				meta = value
 			end
 		end
 	end
 	local fence, fence_len, comment
-	for i = start, #lines do
+	local heading
+	for i = (finish or 0) + 1, #lines do
 		local line = lines[i]
 		local marker = line:match("^%s*(```+)") or line:match("^%s*(~~~+)")
 		if marker then
@@ -57,7 +69,9 @@ function M.parse(lines)
 				end
 				comment, pos = not comment, b + 1
 			end
-			line = table.concat(clean):gsub("(`+)(.-)%1", "")
+			line = table.concat(clean)
+			heading = heading or line:match("^#%s+(%S.*)")
+			line = line:gsub("(`+)(.-)%1", "")
 			for target in line:gmatch("%[%[([^%]]+)%]%]") do
 				table.insert(links, { target = target:match("^[^|#^]*"), wiki = true })
 			end
@@ -67,7 +81,7 @@ function M.parse(lines)
 			end
 		end
 	end
-	return links, meta
+	return links, meta, heading and vim.trim(heading)
 end
 
 function M.build(root, notes)
@@ -170,13 +184,8 @@ function M.scan(root, done, cancelled)
 					return loaded[path] and vim.api.nvim_buf_get_lines(loaded[path], 0, -1, false) or vim.fn.readfile(path)
 				end)
 				if ok then
-					local links, meta = M.parse(lines)
+					local links, meta, heading = M.parse(lines)
 					local rel = path:sub(#root + 2)
-					local heading
-					for _, line in ipairs(lines) do
-						heading = line:match("^#%s+(.+)%s*$")
-						if heading then break end
-					end
 					table.insert(notes, {
 						path = path,
 						rel = rel,
