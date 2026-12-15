@@ -112,6 +112,7 @@ return {
 						"snippets",
 						"spell",
 						"thesaurus",
+						"task_metadata",
 						"yank",
 					}
 					if not require("utils.git").is_yadm_repo() then
@@ -203,6 +204,11 @@ return {
 								return client and client.name == "obsidian-ls"
 							end, items)
 						end,
+					},
+					task_metadata = {
+						name = "Task metadata",
+						module = "utils.task_completion",
+						score_offset = 2000,
 					},
 					path = { score_offset = 900 },
 					ripgrep = {
