@@ -646,6 +646,10 @@ local function mappings(s)
 			if s.loading then
 				return
 			end
+			if s.tasks then
+				s.local_view = true
+				s.focus = s.selected
+			end
 			s.depth = math.max(1, math.min(5, s.depth + delta))
 			s.interacted = false
 			rebuild_view(s)
