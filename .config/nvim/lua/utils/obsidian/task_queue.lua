@@ -195,7 +195,7 @@ local function dependency_rows(entries, by_task)
 	return rows
 end
 
-function M.open(root)
+function M.highlights()
 	for name, color in pairs({
 		TaskCritical = "#FF757F",
 		TaskHigh = "#FF966C",
@@ -217,6 +217,29 @@ function M.open(root)
 		related = related + bit.lshift(blended, shift)
 	end
 	vim.api.nvim_set_hl(0, "TaskRelated", { fg = related })
+end
+
+function M.model(graph)
+	return vault_tasks(graph), analyze()
+end
+
+function M.preview(buf, task, state)
+	preview({
+		item = { task = task, state = state },
+		preview = {
+			win = { buf = buf },
+			set_title = function() end,
+			set_lines = function(_, lines)
+				vim.bo[buf].modifiable = true
+				vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+				vim.bo[buf].modifiable = false
+			end,
+		},
+	})
+end
+
+function M.open(root)
+	M.highlights()
 	local entries, graph_rows, view = {}, {}, "Next"
 	local picker
 
@@ -256,6 +279,14 @@ function M.open(root)
 			end,
 			mode = { "i", "n" },
 			desc = "Dependency graph",
+		},
+		["<M-v>"] = {
+			function(p)
+				p:close()
+				require("utils.obsidian.graph").open({ root = root, tasks = true })
+			end,
+			mode = { "i", "n" },
+			desc = "Visual task graph",
 		},
 		["<C-y>"] = {
 			function(p, item)

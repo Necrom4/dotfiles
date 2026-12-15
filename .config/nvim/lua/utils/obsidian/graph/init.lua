@@ -30,16 +30,18 @@ local help = {
 	"q / Esc            Close graph without changing your note",
 }
 
-local function dimensions()
+local function dimensions(s)
+	local width = math.max(1, vim.o.columns - 6)
+	local panel = s and s.tasks and vim.o.columns >= 70 and math.max(24, math.floor(width * 0.35)) or 0
 	return {
 		relative = "editor",
 		row = 1,
 		col = 2,
-		width = math.max(1, vim.o.columns - 6),
+		width = math.max(1, width - (panel > 0 and panel + 2 or 0)),
 		height = math.max(1, vim.o.lines - 6),
 		style = "minimal",
 		border = "rounded",
-		title = " Obsidian graph ",
+		title = s and s.tasks and " Task graph " or " Obsidian graph ",
 		title_pos = "center",
 	}
 end
@@ -60,6 +62,12 @@ local function close(s)
 		if api.nvim_win_is_valid(win) then
 			api.nvim_win_close(win, true)
 		end
+	end
+	if s.panel_win and api.nvim_win_is_valid(s.panel_win) then
+		api.nvim_win_close(s.panel_win, true)
+	end
+	if s.panel_buf and api.nvim_buf_is_valid(s.panel_buf) then
+		api.nvim_buf_delete(s.panel_buf, { force = true })
 	end
 	if api.nvim_win_is_valid(s.win) then
 		api.nvim_win_close(s.win, true)
@@ -169,9 +177,10 @@ local function render(s)
 	local selected = s.selected
 	local header = s.loading and " Indexing vault…"
 		or string.format(
-			" %s | %d notes · %d links | depth %d | %s",
+			" %s | %d %s · %d links | depth %d | %s",
 			s.local_view and "LOCAL" or "VAULT",
 			#(s.view and s.view.nodes or {}),
+			s.tasks and "tasks" or "notes",
 			#(s.view and s.view.edges or {}),
 			s.depth,
 			s.root
@@ -182,7 +191,7 @@ local function render(s)
 		-- Braille edge raster: 2×4 subpixels per terminal cell.
 		local dots = {}
 		local bits = { { 1, 2, 4, 64 }, { 8, 16, 32, 128 } }
-		local function dot(px, py, connected)
+		local function dot(px, py, role)
 			local x, y = math.floor(px / 2) + 1, math.floor(py / 4) + 1
 			if x < 1 or x > s.width or y < 2 or y >= s.height then
 				return
@@ -191,10 +200,18 @@ local function render(s)
 			local d = dots[id] or { x = x, y = y, mask = 0 }
 			d.mask = bit.bor(d.mask, bits[px % 2 + 1][py % 4 + 1])
 			-- Selected edges win where multiple lines share a braille cell.
-			d.connected = d.connected or connected
+			d.role = math.max(d.role or 0, role)
 			dots[id] = d
 		end
 		for _, edge in ipairs(s.view.edges) do
+			local role = 0
+			if edge[1] == selected or edge[2] == selected then
+				role = 1
+				if s.tasks then
+					local other = edge[1] == selected and edge[2] or edge[1]
+					role = selected.parents[other] and 3 or selected.children[other] and 2 or 1
+				end
+			end
 			local ax, ay = project(s, edge[1])
 			local bx, by = project(s, edge[2])
 			ax, ay, bx, by = (ax - 1) * 2, (ay - 1) * 4, (bx - 1) * 2, (by - 1) * 4
@@ -222,12 +239,13 @@ local function render(s)
 				local steps = math.max(1, math.ceil(math.max(math.abs(dx), math.abs(dy)) * (hi - lo)))
 				for i = 0, steps do
 					local t = lo + (hi - lo) * i / steps
-					dot(math.floor(ax + dx * t), math.floor(ay + dy * t), edge[1] == selected or edge[2] == selected)
+					dot(math.floor(ax + dx * t), math.floor(ay + dy * t), role)
 				end
 			end
 		end
 		for _, d in pairs(dots) do
-			put(d.x, d.y, vim.fn.nr2char(0x2800 + d.mask), d.connected and "ObsidianGraphLink" or "ObsidianGraphInactiveLink")
+			local groups = { [0] = "ObsidianGraphInactiveLink", "ObsidianGraphLink", "TaskGraphChild", "TaskGraphParent" }
+			put(d.x, d.y, vim.fn.nr2char(0x2800 + d.mask), groups[d.role])
 		end
 		local ordered = {}
 		for _, n in ipairs(s.view.nodes) do
@@ -248,6 +266,8 @@ local function render(s)
 			x, y = math.floor(x), math.floor(y)
 			if x >= 1 and x <= s.width and y > 1 and y < s.height then
 				local hl = n == selected and "ObsidianGraphSelected"
+					or s.tasks and selected and selected.parents[n] and "TaskGraphParent"
+					or s.tasks and selected and selected.children[n] and "TaskGraphChild"
 					or selected and selected.neighbors[n] and "ObsidianGraphNeighbor"
 					or "ObsidianGraphNode"
 				put(x, y, n == selected and "◆" or "●", hl)
@@ -284,16 +304,27 @@ local function render(s)
 		end
 	end
 	if not s.loading and s.view and #s.view.nodes == 0 then
-		put(3, 3, clipped("No notes in this view. Use g for vault graph or / to select a note.", s.width - 3), "Comment")
+		put(3, 3, clipped(s.tasks and "No tasks in this view." or "No notes in this view. Use g for vault graph or / to select a note.", s.width - 3), "Comment")
 	end
 	local footer = selected
 			and string.format(
-				" %s · %d connections | Enter open · / find · g local/vault · ? help · q close",
+				s.tasks and " Parents: dark purple · children: light purple | %s · %d"
+					or " %s · %d connections | Enter open · / find · g local/vault · ? help · q close",
 				selected.rel,
 				selected.degree
 			)
 		or " Tab select · / find · ? help · q close"
 	put(1, s.height, clipped(footer, s.width), "Title")
+	if s.tasks and s.panel_buf and api.nvim_buf_is_valid(s.panel_buf) and s.panel_node ~= selected then
+		s.panel_node = selected
+		if selected then
+			require("utils.obsidian.task_queue").preview(s.panel_buf, selected.task, selected.state)
+		else
+			vim.bo[s.panel_buf].modifiable = true
+			api.nvim_buf_set_lines(s.panel_buf, 0, -1, false, { "No task selected" })
+			vim.bo[s.panel_buf].modifiable = false
+		end
+	end
 	local lines, offsets = {}, {}
 	for y, row in ipairs(cells) do
 		offsets[y] = {}
@@ -408,6 +439,9 @@ local function refresh(s)
 		if not alive(s) then
 			return
 		end
+		if s.tasks then
+			graph = require("utils.obsidian.graph.tasks").build(graph)
+		end
 		s.graph, s.loading, s.interacted = graph, false, false
 		s.selected = graph.by_path[selected_path] or graph.nodes[1]
 		s.focus = graph.by_path[focus_path] or s.selected
@@ -461,6 +495,7 @@ local function popup(s, lines, filetype)
 			end
 		end, { buffer = buf, silent = true })
 	end
+	return buf
 end
 
 local function mappings(s)
@@ -581,6 +616,11 @@ local function mappings(s)
 		if not s.selected then
 			return
 		end
+		if s.tasks then
+			local buf = popup(s, { "" }, "text")
+			require("utils.obsidian.task_queue").preview(buf, s.selected.task, s.selected.state)
+			return
+		end
 		local buf = vim.fn.bufnr(s.selected.path)
 		local ok, lines = pcall(function()
 			return buf >= 0 and api.nvim_buf_is_loaded(buf) and api.nvim_buf_get_lines(buf, 0, -1, false)
@@ -625,7 +665,13 @@ local function mappings(s)
 		end
 	end, "Pause/resume graph physics")
 	map("?", function()
-		popup(s, help, "text")
+		local lines = vim.list_extend({}, help)
+		if s.tasks then
+			table.insert(lines, "")
+			table.insert(lines, "Dark purple: selected task's parents; light purple: its children.")
+			table.insert(lines, "Other edges use the normal graph color. Only tasks appear in this graph.")
+		end
+		popup(s, lines, "text")
 	end, "Graph help")
 	map({ "q", "<Esc>" }, function()
 		close(s)
@@ -732,6 +778,7 @@ function M.open(opts)
 	end
 	local s = {
 		root = root,
+		tasks = opts.tasks or false,
 		origin_win = api.nvim_get_current_win(),
 		origin_path = api.nvim_buf_get_name(0),
 		local_view = opts.local_view or false,
@@ -744,7 +791,7 @@ function M.open(opts)
 	}
 	s.buf = api.nvim_create_buf(false, true)
 	vim.bo[s.buf].bufhidden, vim.bo[s.buf].filetype = "wipe", "obsidian_graph"
-	s.win = api.nvim_open_win(s.buf, true, dimensions())
+	s.win = api.nvim_open_win(s.buf, true, dimensions(s))
 	vim.wo[s.win].wrap, vim.wo[s.win].cursorline, vim.wo[s.win].signcolumn = false, false, "no"
 	vim.wo[s.win].list = false
 	vim.wo[s.win].spell, vim.wo[s.win].cursorcolumn, vim.wo[s.win].foldenable = false, false, false
@@ -756,19 +803,56 @@ function M.open(opts)
 			ObsidianGraphSelected = "#FF966C",
 			ObsidianGraphLink = "#C099FF",
 			ObsidianGraphInactiveLink = "#787E93",
+			TaskGraphParent = "#8B6EB5",
+			TaskGraphChild = "#DDC8FF",
 		}) do
 			-- Explicit foreground-only colours avoid inherited selection backgrounds.
 			api.nvim_set_hl(0, name, { fg = color })
 		end
+		if s.tasks then
+			require("utils.obsidian.task_queue").highlights()
+		end
 	end
 	highlights()
+	local function panel()
+		if not s.tasks then
+			return
+		end
+		local graph = dimensions(s)
+		local width = vim.o.columns - 6 - graph.width - 2
+		if width < 1 then
+			if s.panel_win and api.nvim_win_is_valid(s.panel_win) then
+				api.nvim_win_close(s.panel_win, true)
+			end
+			s.panel_win, s.panel_node = nil, nil
+			return
+		end
+		if not s.panel_buf or not api.nvim_buf_is_valid(s.panel_buf) then
+			s.panel_buf = api.nvim_create_buf(false, true)
+			vim.bo[s.panel_buf].bufhidden = "hide"
+		end
+		local config = {
+			relative = "editor", row = 1, col = 2 + graph.width + 2,
+			width = width, height = graph.height, style = "minimal",
+			border = "rounded", title = " Task ", title_pos = "center", focusable = false,
+		}
+		if s.panel_win and api.nvim_win_is_valid(s.panel_win) then
+			api.nvim_win_set_config(s.panel_win, config)
+		else
+			s.panel_win = api.nvim_open_win(s.panel_buf, false, config)
+			vim.wo[s.panel_win].wrap = true
+			s.panel_node = nil
+		end
+	end
+	panel()
 	s.group = api.nvim_create_augroup("ObsidianGraphView" .. s.buf, { clear = true })
 	api.nvim_create_autocmd("ColorScheme", { group = s.group, callback = highlights })
 	api.nvim_create_autocmd("VimResized", {
 		group = s.group,
 		callback = function()
 			if alive(s) then
-				api.nvim_win_set_config(s.win, dimensions())
+				api.nvim_win_set_config(s.win, dimensions(s))
+				panel()
 				render(s)
 			end
 		end,
