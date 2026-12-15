@@ -1,6 +1,7 @@
 return {
 	"obsidian-nvim/obsidian.nvim",
 	version = "*",
+	ft = "markdown",
 	opts = function()
 		local class = vim.trim(string.lower(require("utils.git").yadm_config("local.class")))
 		if class == "" then
