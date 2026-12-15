@@ -273,14 +273,14 @@ function M.open(root)
 			mode = { "i", "n" },
 			desc = "All open tasks",
 		},
-		["<M-g>"] = {
+		["<M-t>"] = {
 			function()
 				show("Graph")
 			end,
 			mode = { "i", "n" },
 			desc = "Dependency graph",
 		},
-		["<M-v>"] = {
+		["<M-g>"] = {
 			function(p)
 				p:close()
 				require("utils.obsidian.graph").open({ root = root, tasks = true })
