@@ -94,6 +94,12 @@ return {
 				-- Spell sources are available in every filetype, but their providers
 				-- remain disabled until spelling is toggled on with <leader>us.
 				default = function()
+					if vim.bo.filetype == "markdown" then
+						local line = vim.api.nvim_get_current_line():sub(1, vim.api.nvim_win_get_cursor(0)[2])
+						if line:match("%[%[[^%]]*$") then
+							return { "lsp" }
+						end
+					end
 					local base = {
 						"buffer",
 						"calc",
@@ -184,7 +190,20 @@ return {
 						module = "lazydev.integrations.blink",
 						score_offset = 1000,
 					},
-					lsp = { score_offset = 950 },
+					lsp = {
+						score_offset = 950,
+						transform_items = function(ctx, items)
+							if vim.bo[ctx.bufnr].filetype ~= "markdown"
+								or not ctx.line:sub(1, ctx.cursor[2]):match("%[%[[^%]]*$")
+							then
+								return items
+							end
+							return vim.tbl_filter(function(item)
+								local client = item.client_id and vim.lsp.get_client_by_id(item.client_id)
+								return client and client.name == "obsidian-ls"
+							end, items)
+						end,
+					},
 					path = { score_offset = 900 },
 					ripgrep = {
 						name = "Ripgrep",

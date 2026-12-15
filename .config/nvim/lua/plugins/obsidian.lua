@@ -72,6 +72,27 @@ return {
 	end,
 	config = function(_, opts)
 		require("obsidian").setup(opts)
+		local completion = require("obsidian.completion.util")
+		local excluded = completion.trigger_is_excluded
+		completion.trigger_is_excluded = function(request, start_col, end_col)
+			if request.bufnr and request.line and vim.bo[request.bufnr].filetype == "markdown" then
+				local lines = vim.api.nvim_buf_get_lines(request.bufnr, 0, request.line + 1, false)
+				local line = lines[#lines] or ""
+				local before = line:sub(1, start_col)
+				if
+					lines[1] == "---"
+					and (before:match('^%s*[%w_-]+:%s*"[^"]*$') or before:match('^%s*%-%s*"[^"]*$'))
+				then
+					for i = 2, #lines do
+						if lines[i] == "---" or lines[i] == "..." then
+							return excluded(request, start_col, end_col)
+						end
+					end
+					return false
+				end
+			end
+			return excluded(request, start_col, end_col)
+		end
 		require("utils.obsidian.graph").setup()
 	end,
 	cmd = { "Obsidian" },
