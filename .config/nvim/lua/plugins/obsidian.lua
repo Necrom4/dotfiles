@@ -28,6 +28,7 @@ return {
 				default_tags = { "daily-notes" },
 			},
 			picker = { name = "snacks.picker" },
+			link = { format = "absolute" },
 			note_id_func = function(title, dir)
 				if title and vim.trim(title) ~= "" then
 					return vim.trim(title)
@@ -38,6 +39,16 @@ return {
 					name = "Untitled " .. suffix
 				end
 				return name
+			end,
+			note_path_func = function(spec)
+				if spec.id:match("^%d%d%d%d%-%d%d%-%d%d$") then
+					return spec.dir / (spec.id .. ".md")
+				end
+				local name
+				repeat
+					name = require("obsidian.builtin").zettel_id()
+				until not (spec.dir / (name .. ".md")):exists()
+				return spec.dir / (name .. ".md")
 			end,
 			-- Alt-x is the task editor; Enter remains for links/tags/folds.
 			checkbox = {
