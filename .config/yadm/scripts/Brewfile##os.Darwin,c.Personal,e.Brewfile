@@ -164,8 +164,6 @@ brew "torsocks"
 brew "translate-shell"
 # Lightweight BitTorrent client
 brew "transmission-cli"
-# F1 Live Timing TUI for all F1 sessions with variable delay to sync to your TV
-brew "undercutf1"
 # Your CLI home video recorder
 brew "vhs"
 # Modern watch command
