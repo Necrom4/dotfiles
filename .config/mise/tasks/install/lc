@@ -1,0 +1,26 @@
+#!/usr/bin/env zsh
+#MISE description="Install the verified LC 1.0.0 release"
+
+setopt ERR_EXIT NO_UNSET PIPE_FAIL
+
+version=1.0.0
+wheel="lc-${version}-py3-none-any.whl"
+destination="$HOME/.local/share/lc/$version"
+source_url="rns://7649a50d84610232d1416b41d2896aff/tools/lc"
+signer="bc7291552be7a58f361522990465165c"
+
+if [[ -e "$destination" ]]; then
+  print -u2 "LC installation already exists: $destination"
+  exit 1
+fi
+
+tmpdir=$(mktemp -d "${TMPDIR:-/tmp/}lc-release.XXXXXXXX")
+trap 'rm -rf -- "$tmpdir"' EXIT
+cd "$tmpdir"
+
+rngit release "$source_url" fetch "$version:$wheel" --signer "$signer"
+[[ -f "$wheel" ]] || { print -u2 "Release wheel was not downloaded"; exit 1; }
+
+uv venv "$destination"
+uv pip install --python "$destination/bin/python" "$wheel"
+"$destination/bin/lc" --version
