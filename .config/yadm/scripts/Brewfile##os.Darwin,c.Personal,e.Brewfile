@@ -214,6 +214,8 @@ cask "anki"
 cask "dash"
 # Voice and text chat software
 cask "discord"
+# On-device voice dictation and meeting notes
+cask "enviouswispr"
 # System-wide audio equaliser
 cask "eqmac"
 # Per-application volume mixer, equalizer, and audio router
