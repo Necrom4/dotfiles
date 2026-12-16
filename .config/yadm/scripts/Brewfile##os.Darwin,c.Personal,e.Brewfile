@@ -1,13 +1,13 @@
 tap "anomalyco/tap", trusted: true
 tap "bjarneo/cliamp"
-tap "domcyrus/rustnet"
+tap "domcyrus/rustnet", trusted: true
 tap "homebrew/command-not-found"
 tap "janosmiko/tap", trusted: true
 tap "libracoder/kiri"
 tap "mutagen-io/mutagen", trusted: true
 tap "necrom4/tap", trusted: true
 tap "tlipinski/tap", trusted: true
-tap "tonisives/tap"
+tap "tonisives/tap", trusted: true
 tap "tripstack-corp/tap", "https://github.com/Tripstack-Corp/homebrew-tap"
 tap "zingzy/tap", "https://github.com/Zingzy/homebrew-tap"
 # Record and share terminal sessions
@@ -119,7 +119,7 @@ brew "pandoc"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Object-relational database system
-brew "postgresql@18", restart_service: :changed, link: true
+brew "postgresql@18", link: true
 # Hook preloader
 brew "proxychains-ng"
 # Multi-purpose desktop calculator
@@ -141,7 +141,7 @@ brew "speedtest-cli"
 # Cross-platform system diagnostics TUI
 brew "syswatch"
 # Easiest, most secure way to use WireGuard and 2FA
-brew "tailscale", restart_service: :changed
+brew "tailscale"
 # Interactive TUI for Homebrew
 brew "taproom"
 # Feature-rich console based todo list manager
@@ -157,7 +157,7 @@ brew "tldr"
 # Terminal multiplexer
 brew "tmux"
 # Anonymizing overlay network for TCP
-brew "tor", restart_service: :changed
+brew "tor"
 # Use SOCKS-friendly applications with Tor
 brew "torsocks"
 # Command-line translator using Google Translate and more

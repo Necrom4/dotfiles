@@ -76,7 +76,6 @@
           "variants": [
             { "id": "none", "body": { "reasoning_effort": "none" } },
             { "id": "low", "body": { "reasoning_effort": "low" } },
-            { "id": "medium", "body": { "reasoning_effort": "medium" } },
             { "id": "high", "body": { "reasoning_effort": "high" } },
             { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } }
           ],
