@@ -28,4 +28,5 @@ fi
 
 exec splash-m1 serve --model "$model_id" --model-dir "$target" --draft-model "$draft" \
     --host 127.0.0.1 --port 18085 --offline --language-only --max-context "$context" \
+    --served-model-name "$served_model_name" --announce-served-name \
     --max-concurrent-requests 1 --max-cache-disk 0 --default-reasoning-effort none

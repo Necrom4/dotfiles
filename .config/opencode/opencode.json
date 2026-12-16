@@ -59,7 +59,7 @@
         "baseURL": "http://127.0.0.1:18085/v1"
       },
       "models": {
-        "local/qwen4": {
+        "qwen4-35b-a3b-q3": {
           "name": "Qwen4 35B-A3B-GGUF:UD-Q3_K_XL (unsloth)",
           "capabilities": {
             "tools": true,
