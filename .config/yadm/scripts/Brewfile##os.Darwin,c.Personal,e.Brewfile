@@ -104,6 +104,8 @@ brew "minikube"
 brew "mise"
 # Deep clean and optimize your Mac
 brew "mole"
+# Remote terminal application
+brew "mosh"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Cross-platform realtime network diagnostics TUI
