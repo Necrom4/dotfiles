@@ -132,6 +132,7 @@ chmod +x "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"''' }
 "pipx:ghgrab" = "latest"
 "pipx:reticulum-meshchatx" = "latest"
 "pipx:git+https://github.com/markqvist/lc" = "latest"
+"pipx:rns" = "latest"
 
 [settings]
 env_shell_expand = true
