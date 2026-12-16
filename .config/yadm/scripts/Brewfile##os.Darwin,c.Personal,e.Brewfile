@@ -228,15 +228,12 @@ cask "hammerspoon"
 cask "ibkr"
 # Container runtime compatible with the Docker CLI, Compose and buildx
 cask "libracoder/kiri/kiri", trusted: true
-# App to write, plan, collaborate, and get organised
-cask "notion"
-cask "ovim"
+# System-wide Vim mode
+cask "tonisives/tap/ovim"
 # Home media player
 cask "plex"
 # VPN client focusing on security
 cask "protonvpn"
-# Control your tools with a few keystrokes
-cask "raycast"
 # Music streaming service
 cask "spotify"
 # Web browser focusing on security
@@ -244,7 +241,7 @@ cask "tor-browser"
 # Multimedia player
 cask "vlc"
 mas "Bible Study", id: 472790630
-mas "Calc84", id: 1509489130
+mas "Calc84 Graphing Calculator", id: 1509489130
 mas "Vpnify", id: 1503251395
 mas "WhatsApp", id: 310633997
 go "cmd/go"
