@@ -475,6 +475,12 @@ e() {
   "$EDITOR" "$@"
 }
 
+ttymap() {
+  local binary
+  binary="$(mise which ttymap)" || return
+  TTYMAP_RUNTIME="${TTYMAP_RUNTIME:-${binary:h}/runtime}" "$binary" "$@"
+}
+
 (( $+commands[bat] )) && alias cat="bat"
 
 if (( $+commands[pandoc] )); then

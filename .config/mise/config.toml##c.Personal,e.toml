@@ -116,7 +116,6 @@ node = "latest"
 ruby = "latest"
 rust = "latest"
 uv = "latest"
-"cargo:Kohei-Wada/ttymap" = "latest"
 "cargo:mezura" = "latest"
 "gem:bundler" = "latest"
 "gem:rails" = "latest"
@@ -133,6 +132,7 @@ chmod +x "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"''' }
 "pipx:ghgrab" = "latest"
 "pipx:reticulum-meshchatx" = "latest"
 "pipx:rns" = "latest"
+"github:Kohei-Wada/ttymap" = "latest"
 
 [settings]
 env_shell_expand = true
