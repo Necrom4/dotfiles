@@ -83,26 +83,24 @@ quiet = true
 
 [tasks."yadm:reset"]
 description = "Hard reset dotfiles from origin"
-run = [
-  "yadm fetch",
-  "yadm reset --hard origin/master"
-]
+run = ["yadm fetch", "yadm reset --hard origin/master"]
 quiet = true
 
 [tools]
-uv = "latest"
-go = "latest"
-node = "latest"
-"go:github.com/hjr265/gittop" = "latest"
-"pipx:ghgrab" = "latest"
-"go:github.com/mexirica/aptui" = "latest"
-rust = "latest"
-"go:github.com/swadhinbiswas/veet" = "latest"
 "cargo:Kohei-Wada/ttymap" = "latest"
 argocd = "3.5.2"
 helm = "4.2.4"
 "cargo:mezura" = "latest"
+"github:Kohei-Wada/ttymap" = "latest"
 "github:backnotprop/plannotator" = "latest"
+"go:github.com/hjr265/gittop" = "latest"
+"go:github.com/mexirica/aptui" = "latest"
+"go:github.com/swadhinbiswas/veet" = "latest"
+"pipx:ghgrab" = "latest"
+go = "latest"
+node = "latest"
+rust = "latest"
+uv = "latest"
 
 [settings]
 env_shell_expand = true
