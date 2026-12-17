@@ -140,19 +140,6 @@
           "ANKI_CONNECT_URL": "http://localhost:8765"
         },
         "disabled": true
-      },
-      "ibkr": {
-        "type": "remote",
-        "url": "https://api.ibkr.com/v1/api/mcp-public"
-      },
-      "actual": {
-        "type": "local",
-        "command": ["npx", "-y", "actual-mcp"],
-        "environment": {
-          "ACTUAL_SERVER_URL": "{env:ACTUAL_SERVER_URL}",
-          "ACTUAL_PASSWORD": "{env:ACTUAL_PASSWORD}",
-          "ACTUAL_BUDGET_SYNC_ID": "{env:ACTUAL_BUDGET_SYNC_ID}"
-        }
       }
     }
   }

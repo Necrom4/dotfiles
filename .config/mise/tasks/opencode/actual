@@ -7,4 +7,67 @@ keychain="$HOME/Library/Keychains/login.keychain-db"
 export ACTUAL_SERVER_URL="$(security find-generic-password -a "$USER" -s opencode.actual.server-url -w "$keychain")"
 export ACTUAL_PASSWORD="$(security find-generic-password -a "$USER" -s opencode.actual.password -w "$keychain")"
 export ACTUAL_BUDGET_SYNC_ID="$(security find-generic-password -a "$USER" -s opencode.actual.sync-id -w "$keychain")"
+export OPENCODE_CONFIG_CONTENT='{
+  "model": "splash/qwen4-35b-a3b-q3",
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "splash", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_*:*", "effect": "deny" },
+    { "action": "tool.use", "resource": "ibkr_get_account_balances:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_account_orders:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_account_positions:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_account_summary:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_account_trades:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_alert:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_alerts:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_company_connections:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_company_themes:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_earnings_insight:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_flow_type:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_option_data:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_option_parameters:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_order_instructions:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_order_rules:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_order_status:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_pa_allocation:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_pa_performance_all_periods:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_price_history:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_price_snapshot:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_saved_screener:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_screener_asset_classes:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_screener_capabilities:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_screener_industries:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_screener_templates:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_screener_themes:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_theme_details:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_watchlist:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_get_watchlists:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_list_saved_screeners:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_preview_order:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_preview_screener:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_run_saved_screener:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_search_contracts:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_search_earnings_insights:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_search_futures:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_search_investment_topics:*", "effect": "allow" },
+    { "action": "tool.use", "resource": "ibkr_whats_new:*", "effect": "allow" }
+  ],
+  "mcp": {
+    "servers": {
+      "ibkr": {
+        "type": "remote",
+        "url": "https://api.ibkr.com/v1/api/mcp-public"
+      },
+      "actual": {
+        "type": "local",
+        "command": ["npx", "-y", "actual-mcp"],
+        "environment": {
+          "ACTUAL_SERVER_URL": "{env:ACTUAL_SERVER_URL}",
+          "ACTUAL_PASSWORD": "{env:ACTUAL_PASSWORD}",
+          "ACTUAL_BUDGET_SYNC_ID": "{env:ACTUAL_BUDGET_SYNC_ID}"
+        }
+      }
+    }
+  }
+}'
 exec opencode --standalone "$@"
