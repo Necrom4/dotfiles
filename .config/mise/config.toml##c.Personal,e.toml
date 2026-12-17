@@ -123,7 +123,7 @@ uv = "latest"
 "gem:rspec" = "latest"
 "gem:rubocop" = "latest"
 "github:backnotprop/plannotator" = "latest"
-"github:paperniuk/splash" = { version = "1.8.0-m1", asset_pattern = "splash-*-arm64-macos26.tar.gz", postinstall = '''
+"github:paperniuk/splash" = { version = "latest", asset_pattern = "splash-*-arm64-macos26.tar.gz", postinstall = '''
 set -eu
 mkdir -p "$MISE_TOOL_INSTALL_PATH/bin"
 printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../python/bin/python3" "$(dirname "$0")/../install/launcher.py" "$@"' > "$MISE_TOOL_INSTALL_PATH/bin/splash-m1"
