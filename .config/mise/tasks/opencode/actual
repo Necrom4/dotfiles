@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+#MISE description="Start a private OpenCode server with Actual Budget access"
+#MISE quiet=true
+
+set -eu
+keychain="$HOME/Library/Keychains/login.keychain-db"
+export ACTUAL_SERVER_URL="$(security find-generic-password -a "$USER" -s opencode.actual.server-url -w "$keychain")"
+export ACTUAL_PASSWORD="$(security find-generic-password -a "$USER" -s opencode.actual.password -w "$keychain")"
+export ACTUAL_BUDGET_SYNC_ID="$(security find-generic-password -a "$USER" -s opencode.actual.sync-id -w "$keychain")"
+exec opencode --standalone "$@"
