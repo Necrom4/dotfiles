@@ -1,14 +1,10 @@
-## Timestamping
+## Log
 
-| Start | End | Work / notes |
-| ----- | --- | ------------ |
+| Start | End |
+| ----- | --- |
 
-## Meetings
-
-### Daily
+- [09:00] Daily
 
 ## Tasks
-
--
 
 ## Notes
