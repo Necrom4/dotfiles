@@ -126,7 +126,10 @@ rg-fzf() {
 override_aliases() {
   alias g="lazygit"
   alias y="yadm enter lazygit"
+  alias ll='ls -la --total-size'
+  alias la='ls -a'
 }
+override_aliases
 
 alias vim="nvim"
 (( $+commands[bat] )) && alias cat="bat"
@@ -143,8 +146,6 @@ if (( $+commands[lez] )); then
   alias lt='ls --tree'
 fi
 
-alias ll='ls -la --total-size'
-alias la='ls -a'
 alias rmi='rm -rf -Iv'
 alias d="lazydocker"
 (( $+commands[zellij] )) && alias zj="zellij"
