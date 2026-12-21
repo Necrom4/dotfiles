@@ -14,12 +14,12 @@ prepend_keymap = [
   { on = "L", run = "plugin duckdb +1", desc = "Scroll one column to the right" },
   { on = ["g", "o"], run = "plugin duckdb -open", desc = "open with duckdb" },
   { on = ["g", "u"], run = "plugin duckdb -ui", desc = "open with duckdb ui" },
-  # eza-preview
-  { on = [ "T" ], run = "plugin eza-preview",  desc = "Toggle tree/list dir preview" },
-  { on = [ "}" ], run = "plugin eza-preview inc-level", desc = "Increment tree level" },
-  { on = [ "{" ], run = "plugin eza-preview dec-level", desc = "Decrement tree level" },
-  { on = [ "$" ], run = "plugin eza-preview toggle-follow-symlinks", desc = "Toggle tree follow symlinks" },
-  { on = [ "*" ], run = "plugin eza-preview toggle-hidden", desc = "Toggle hidden files" },
+  # lez-preview
+  { on = [ "T" ], run = "plugin lez-preview",  desc = "Toggle tree/list dir preview" },
+  { on = [ "}" ], run = "plugin lez-preview inc-level", desc = "Increment tree level" },
+  { on = [ "{" ], run = "plugin lez-preview dec-level", desc = "Decrement tree level" },
+  { on = [ "$" ], run = "plugin lez-preview toggle-follow-symlinks", desc = "Toggle tree follow symlinks" },
+  { on = [ "*" ], run = "plugin lez-preview toggle-hidden", desc = "Toggle hidden files" },
   # git
   { on = [ "g", "a" ], run = "shell --block -- git add -- %s", desc = "Add to Git Repo" },
   { on = [ "g", "d" ], run = "shell --block -- git rm --cached -- %s", desc = "Remove from Git Repo" },

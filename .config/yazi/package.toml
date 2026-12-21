@@ -19,11 +19,6 @@ rev = "a2dbdf0"
 hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
-use = "ahkohd/eza-preview"
-rev = "e1504a7"
-hash = "af54fbc2848506754a21c6fc5d55ef61"
-
-[[plugin.deps]]
 use = "yazi-rs/plugins:smart-filter"
 rev = "a2dbdf0"
 hash = "d6f7351ea25a43c9b5f4315fa1e23935"

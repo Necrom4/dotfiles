@@ -139,17 +139,24 @@ autoload -Uz _zinit
 # Plugin options
 zstyle ':omz:plugins:alias-finder' autoload yes
 zstyle ':omz:plugins:alias-finder' exact yes
-zstyle ':omz:plugins:eza' 'color-scale' all
-zstyle ':omz:plugins:eza' 'dirs-first' yes
-zstyle ':omz:plugins:eza' 'git-status' yes
-zstyle ':omz:plugins:eza' 'header' yes
-zstyle ':omz:plugins:eza' 'icons' yes
+if (( $+commands[lez] )); then
+  alias ls='lez --header --group-directories-first --git --icons=auto --color-scale=all'
+  alias ll='ls -lh'
+  alias la='ls -lah'
+  alias ldot='ls -ldh .*'
+  alias lD='ls -lDh'
+  alias lDD='ls -lDah'
+  alias lsd='ls -d'
+  alias lsdl='ls -dlh'
+  alias lS='ls -lh -ssize'
+  alias lT='ls -lh -snewest'
+fi
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' menu no
 zstyle ':completion:*:mise:*' sort false
 zstyle ':fzf-tab:*' fzf-flags --height=30%
-zstyle ':fzf-tab:complete:(cd|eza):*' fzf-preview '[[ -d $realpath ]] && eza -1 --color=always --icons $realpath || bat --color=always --style=plain --line-range=:250 $realpath'
-zstyle ':fzf-tab:complete:(z|zshz):*' fzf-preview 'eza -L 3 -gh --git --icons=auto --color=always --color-scale=all --tree $word | head -80'
+zstyle ':fzf-tab:complete:(cd|lez):*' fzf-preview '[[ -d $realpath ]] && lez -1 --color=always --icons $realpath || bat --color=always --style=plain --line-range=:250 $realpath'
+zstyle ':fzf-tab:complete:(z|zshz):*' fzf-preview 'lez -L 3 -gh --git --icons=auto --color=always --color-scale=all --tree $word | head -80'
 zstyle ':fzf-tab:complete:brew-(info|install|upgrade):*' fzf-preview 'F=( -c %Y ); [[ $(uname) == Darwin ]] && F=( -f %m ); CACHE="/tmp/brew-info-$word"; [[ -f $CACHE && $((EPOCHSECONDS - $(stat $F $CACHE))) -lt 86400 ]] || HOMEBREW_COLOR=1 brew info $word 2>/dev/null >$CACHE; cat $CACHE'
 zstyle ':fzf-tab:complete:just:*' fzf-preview \
   'just --show $word 2>/dev/null | bat --color=always --style=plain -l Makefile'
@@ -305,7 +312,6 @@ zinit wait"1" lucid for \
     atpull'%atclone' \
   OMZP::aliases \
   OMZP::colored-man-pages \
-  OMZP::eza \
   OMZP::grc \
   OMZP::jsontools \
   OMZP::rails \

@@ -5,7 +5,7 @@ brew "btop"
 # Console Matrix
 brew "cmatrix"
 # Modern, maintained replacement for ls
-brew "eza"
+brew "fxrdhan/tap/lez", trusted: true
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool

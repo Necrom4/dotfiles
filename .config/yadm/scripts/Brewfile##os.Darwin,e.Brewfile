@@ -12,7 +12,7 @@ brew "colima"
 # Pack, ship and run any application as a lightweight container
 brew "docker"
 # Modern, maintained replacement for ls
-brew "eza"
+brew "fxrdhan/tap/lez", trusted: true
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # Play, record, convert, and stream audio and video

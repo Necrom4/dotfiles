@@ -1,6 +1,6 @@
 require("duckdb"):setup()
 
-require("eza-preview"):setup({
+require("lez-preview"):setup({
 	level = 3,
 	follow_symlinks = true,
 	dereference = true,
@@ -26,10 +26,10 @@ require("git"):setup()
 
 require("mux"):setup({
 	aliases = {
-		eza_tree = {
+		lez_tree = {
 			previewer = "piper",
 			args = {
-				'cd "$1" && LS_COLORS="ex=32" eza --oneline --tree --level 3 --color=always --icons=always --group-directories-first --no-quotes .',
+				'cd "$1" && LEZ_COLORS="ex=32" lez --oneline --tree --level 3 --color=always --icons=always --group-directories-first --no-quotes .',
 			},
 		},
 		dust = {
