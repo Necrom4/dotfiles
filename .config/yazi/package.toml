@@ -69,9 +69,9 @@ rev = "a2dbdf0"
 hash = "87c6735e90fec4b6d8aca02451dde8a6"
 
 [[plugin.deps]]
-use = "carlosedp/yatline"
-rev = "61d3a3a"
-hash = "37fe452b2406df3f24e33b429ef699c2"
+use = "imsi32/yatline"
+rev = "dc44b73"
+hash = "fa488655544e367e5439a9748d28519e"
 
 [[plugin.deps]]
 use = "wylie102/duckdb"
