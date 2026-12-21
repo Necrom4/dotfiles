@@ -108,7 +108,7 @@ return {
 		},
 		{ "<leader>nN", "<cmd>Obsidian new<cr>", desc = "New note" },
 		{ "<leader>nd", "<cmd>Obsidian today<cr>", desc = "Today's note" },
-		{ "<leader>ny", "<cmd>Obsidian today -1<cr>", desc = "Yesterday's note" },
+		{ "<leader>ny", "<cmd>Obsidian yesterday<cr>", desc = "Yesterday's note" },
 		{ "<leader>fn", "<cmd>Obsidian quick_switch<cr>", desc = "Find vault note" },
 		{ "<leader>sn", "<cmd>Obsidian search<cr>", desc = "Search notes" },
 		{ "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Note backlinks" },
