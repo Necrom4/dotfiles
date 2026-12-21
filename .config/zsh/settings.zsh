@@ -4,7 +4,15 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 zstyle ':completion:*' menu no
 zstyle ':completion:*:mise:*' sort false
 zstyle ':fzf-tab:*' fzf-flags --height=30%
-zstyle ':fzf-tab:complete:(cd|lez):*' fzf-preview '[[ -d $realpath ]] && lez -1 --color=always --icons $realpath || bat --color=always --style=plain --line-range=:250 $realpath'
+zstyle ':fzf-tab:complete:(cd|lez|cat|bat):*' fzf-preview '
+  if [[ -d $realpath ]]; then
+    lez -1 --color=always --icons -- "$realpath"
+  elif [[ ${realpath:l} == *.md || ${realpath:l} == *.markdown ]]; then
+    leaf --inline "ansi:${FZF_PREVIEW_COLUMNS:-80}" -- "$realpath" ||
+      bat --color=always --style=plain --line-range=:250 -- "$realpath"
+  else
+    bat --color=always --style=plain --line-range=:250 -- "$realpath"
+  fi'
 zstyle ':fzf-tab:complete:(z|zshz):*' fzf-preview 'lez -L 3 -gh --git --icons=auto --color=always --color-scale=all --tree $word | head -80'
 zstyle ':fzf-tab:complete:brew-(info|install|upgrade):*' fzf-preview 'F=( -c %Y ); [[ $(uname) == Darwin ]] && F=( -f %m ); CACHE="/tmp/brew-info-$word"; [[ -f $CACHE && $((EPOCHSECONDS - $(stat $F $CACHE))) -lt 86400 ]] || HOMEBREW_COLOR=1 brew info $word 2>/dev/null >$CACHE; cat $CACHE'
 zstyle ':fzf-tab:complete:just:*' fzf-preview \

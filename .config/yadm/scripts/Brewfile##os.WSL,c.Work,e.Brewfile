@@ -39,6 +39,7 @@ brew "fd"
 brew "felinks"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+brew "leaf-markdown-viewer"
 # GitHub command-line tool
 brew "gh"
 # Automatic git commit --fixup

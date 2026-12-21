@@ -19,6 +19,7 @@ brew "fd"
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+brew "leaf-markdown-viewer"
 # GitHub command-line tool
 brew "gh"
 # Syntax-highlighting pager for git and diff output
