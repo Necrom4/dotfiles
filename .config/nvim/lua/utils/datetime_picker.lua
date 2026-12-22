@@ -59,6 +59,127 @@ local function input_kind(input)
 	return "datetime"
 end
 
+local installations = {}
+
+local function chrono_dir(callback)
+	local dir = vim.fs.joinpath(vim.fn.stdpath("data"), "datetime-parser", "current")
+	local module = vim.fs.joinpath(dir, "node_modules", "chrono-node", "package.json")
+	local marker = vim.fs.joinpath(dir, ".installed")
+	local function installed_version()
+		local loaded, value = pcall(function()
+			return vim.json.decode(table.concat(vim.fn.readfile(module, "b"), "\n"))
+		end)
+		if loaded and type(value) == "table" and type(value.version) == "string" then
+			return value.version
+		end
+	end
+	local marked, marker_lines = pcall(vim.fn.readfile, marker)
+	local version = installed_version()
+	if marked and version and marker_lines[1] == version then
+		callback(dir)
+		return
+	end
+	if installations[dir] then
+		table.insert(installations[dir], callback)
+		return
+	end
+	if vim.fn.executable("npm") == 0 then
+		callback(nil, "Flexible date input requires npm to install chrono-node")
+		return
+	end
+	local made = pcall(vim.fn.mkdir, dir, "p")
+	if not made or vim.fn.isdirectory(dir) == 0 then
+		callback(nil, "Cannot create date parser directory: " .. dir)
+		return
+	end
+	installations[dir] = { callback }
+	vim.notify("Installing chrono-node for flexible date input…")
+	local started, err = pcall(
+		vim.system,
+		{
+			"npm",
+			"install",
+			"--prefix",
+			dir,
+			"--ignore-scripts",
+			"--no-audit",
+			"--no-fund",
+			"--no-save",
+			"--no-package-lock",
+			"chrono-node@latest",
+		},
+		{ text = true, timeout = 120000 },
+		vim.schedule_wrap(function(result)
+			local waiting = installations[dir]
+			installations[dir] = nil
+			local failure = result.code ~= 0 and vim.trim(result.stderr or "") or nil
+			if failure == "" then
+				failure = "npm exited with code " .. result.code
+			end
+			if not failure then
+				local installed = installed_version()
+				if not installed then
+					failure = "npm did not install chrono-node"
+				else
+					local wrote, result = pcall(vim.fn.writefile, { installed }, marker)
+					if not wrote or result ~= 0 then
+						failure = "Cannot record date parser installation"
+					end
+				end
+			end
+			for _, done in ipairs(waiting) do
+				done(not failure and dir or nil, failure)
+			end
+		end)
+	)
+	if not started then
+		local waiting = installations[dir]
+		installations[dir] = nil
+		for _, done in ipairs(waiting) do
+			done(nil, "Cannot start npm: " .. tostring(err))
+		end
+	end
+end
+
+local function parse(input, callback)
+	local times = bttf({ "time", "fmt", "--", "now", input })
+	if times then
+		local now, instant = unpack(vim.split(times, "\n", { plain = true }))
+		callback(now, instant, input_kind(input))
+		return
+	end
+
+	if vim.fn.executable("node") == 0 then
+		callback(nil, "Flexible date input requires Node.js on PATH")
+		return
+	end
+
+	local now, err = format_time("rfc3339", "now")
+	if not now then
+		callback(nil, err)
+		return
+	end
+	chrono_dir(function(dir, install_err)
+		if not dir then
+			callback(nil, install_err)
+			return
+		end
+		local script = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "datetime-parser", "parse.cjs")
+		local result = vim.system({ "node", script, input, now, dir }, { text = true }):wait()
+		if result.code ~= 0 then
+			callback(nil, vim.trim(result.stderr))
+			return
+		end
+		local parsed = vim.json.decode(result.stdout)
+		local instant, format_err = bttf({ "time", "fmt", "--", parsed.instant })
+		if not instant then
+			callback(nil, format_err)
+			return
+		end
+		callback(now, instant, parsed.kind)
+	end)
+end
+
 local function date_relative(instant, now)
 	local date = format_time("%Y-%m-%d", instant)
 	local today = format_time("%Y-%m-%d", now)
@@ -71,7 +192,8 @@ local function date_relative(instant, now)
 		return
 	end
 	local names = { ["1d ago"] = "yesterday", ["1d"] = "tomorrow" }
-	local relative = bttf({ "span", "fmt", "-d", "verbose", "-s", "units-and-designators", "--sign", "suffix", "--", span })
+	local relative =
+		bttf({ "span", "fmt", "-d", "verbose", "-s", "units-and-designators", "--sign", "suffix", "--", span })
 	if relative and not vim.endswith(relative, " ago") then
 		relative = "in " .. relative
 	end
@@ -128,72 +250,78 @@ function M.open()
 		if input == "" then
 			input = "now"
 		end
-		local times, err = bttf({ "time", "fmt", "--", "now", input })
-		if not times then
-			vim.notify("Date picker: " .. err, vim.log.levels.ERROR)
-			return
-		end
-		local now, instant = unpack(vim.split(times, "\n", { plain = true }))
-		local kind = input_kind(input)
-
-		local items, seen = {}, {}
-		local function add(value)
-			if value and not seen[value] then
-				table.insert(items, { text = value })
-				seen[value] = true
+		parse(input, function(now, instant, kind)
+			if not now then
+				vim.notify("Date picker: " .. instant, vim.log.levels.ERROR)
+				return
 			end
-		end
-		local function add_formats(formats)
-			for _, format in ipairs(formats) do
-				add(format_time(format, instant))
-			end
-		end
-		if kind ~= "time" then
-			local label, relative = date_relative(instant, now)
-			add(label)
-			add_formats(date_formats)
-			add(relative)
-		end
-		if kind ~= "date" then
-			add_formats(time_formats)
-			add(time_relative(instant, now))
-		end
-		if kind == "datetime" then
-			add_formats(datetime_formats)
-		end
-		table.insert(items, { text = "Custom format…", custom = true })
 
-		Snacks.picker({
-			title = "Insert date/time",
-			items = items,
-			format = "text",
-			layout = { preset = "select" },
-			confirm = function(picker, item)
-				picker:close()
-				if not item then
-					return
+			local items, seen = {}, {}
+			local function add(value)
+				if value and not seen[value] then
+					table.insert(items, { text = value })
+					seen[value] = true
 				end
-				local function finish(format)
-					if not format or vim.trim(format) == "" then
+			end
+			local function add_formats(formats)
+				for _, format in ipairs(formats) do
+					add(format_time(format, instant))
+				end
+			end
+			if kind ~= "time" then
+				local label, relative = date_relative(instant, now)
+				add(label)
+				add_formats(date_formats)
+				add(relative)
+			end
+			if kind ~= "date" then
+				add_formats(time_formats)
+				add(time_relative(instant, now))
+			end
+			if kind == "datetime" then
+				add_formats(datetime_formats)
+			end
+			table.insert(items, { text = "Custom format…", custom = true })
+
+			Snacks.picker({
+				title = "Insert date/time",
+				items = items,
+				format = "text",
+				layout = { preset = "select" },
+				confirm = function(picker, item)
+					picker:close()
+					if not item then
 						return
 					end
-					local value, format_err = format_time(format, instant)
-					if value and not value:find("\n", 1, true) then
-						insert(value)
-					else
-						vim.notify("Date picker: " .. (format_err or "use a single-line format"), vim.log.levels.ERROR)
+					local function finish(format)
+						if not format or vim.trim(format) == "" then
+							return
+						end
+						local value, format_err = format_time(format, instant)
+						if value and not value:find("\n", 1, true) then
+							insert(value)
+						else
+							vim.notify(
+								"Date picker: " .. (format_err or "use a single-line format"),
+								vim.log.levels.ERROR
+							)
+						end
 					end
-				end
-				if item.custom then
-					vim.schedule(function()
-						local default = ({ date = date_formats[2], time = time_formats[1], datetime = datetime_formats[1] })[kind]
-						vim.ui.input({ prompt = "bttf format: ", default = default }, finish)
-					end)
-				else
-					insert(item.text)
-				end
-			end,
-		})
+					if item.custom then
+						vim.schedule(function()
+							local default = ({
+								date = date_formats[2],
+								time = time_formats[1],
+								datetime = datetime_formats[1],
+							})[kind]
+							vim.ui.input({ prompt = "bttf format: ", default = default }, finish)
+						end)
+					else
+						insert(item.text)
+					end
+				end,
+			})
+		end)
 	end)
 end
 
