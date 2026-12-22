@@ -1,20 +1,29 @@
 #!/bin/sh
-#MISE description="Serve a cached Splash model in the foreground"
+#MISE description="Serve one local model in the foreground"
+#USAGE flag "-b --backend <backend>" default="splash" help="Inference backend" {
+#USAGE   choices "splash" "llama.cpp"
+#USAGE }
 #USAGE arg "[model]" default="qwen4-35b-a3b-q3" help="Model preset to serve"
-#USAGE complete "model" run="for preset in \"${XDG_CONFIG_HOME:-$HOME/.config}\"/splash/models/*.sh; do [ -f \"$preset\" ] && basename \"$preset\" .sh; done"
+#USAGE complete "model" run="for preset in \"${XDG_CONFIG_HOME:-$HOME/.config}\"/llm/models/*/*.sh; do if [ -f \"$preset\" ]; then basename \"$preset\" .sh; fi; done | sort -u"
 set -eu
 
 case "$usage_model" in
 '' | *[!a-zA-Z0-9_-]*)
-  printf 'Invalid Splash model preset: %s\n' "$usage_model" >&2
+  printf 'Invalid model preset: %s\n' "$usage_model" >&2
   exit 1
   ;;
 esac
 
-preset="${XDG_CONFIG_HOME:-$HOME/.config}/splash/models/$usage_model.sh"
+preset="${XDG_CONFIG_HOME:-$HOME/.config}/llm/models/$usage_backend/$usage_model.sh"
 if [ ! -r "$preset" ]; then
-  printf 'Splash model preset not found: %s\n' "$preset" >&2
+  printf 'Model preset not found: %s\n' "$preset" >&2
   exit 1
+fi
+
+if [ "$usage_backend" = llama.cpp ]; then
+  . "$preset"
+  exec llama-server --host 127.0.0.1 --port 18084 --no-ui --cors-origins localhost \
+    --alias "$usage_model" "$@"
 fi
 
 hub_cache=${HF_HUB_CACHE:-${HF_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}/hub}
