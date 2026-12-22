@@ -58,13 +58,20 @@ def main():
     model = os.environ["usage_model"]
     question = os.environ.get("usage_question")
     messages = []
+    input_marker = ""
+    if (
+        sys.stdout.isatty()
+        and os.environ.get("TERM") != "dumb"
+        and not os.environ.get("NO_COLOR")
+    ):
+        input_marker = f"\033[38;2;195;232;141m{input_marker}\033[0m"
 
     while True:
         if question is not None:
             prompt = " ".join(shlex.split(question))
         else:
             try:
-                prompt = input(" ").strip()
+                prompt = input(f"{input_marker} ").strip()
             except (EOFError, KeyboardInterrupt):
                 print()
                 return 0
