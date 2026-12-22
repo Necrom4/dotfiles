@@ -9,6 +9,11 @@ import sys
 import urllib.request
 from contextlib import ExitStack
 
+try:
+    import readline
+except ImportError:
+    pass
+
 
 def complete(model, messages):
     payload = json.dumps(
