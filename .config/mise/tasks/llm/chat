@@ -1,7 +1,7 @@
 #!/bin/sh
 #MISE description="Chat directly with the local model server"
 #MISE quiet=true
-#USAGE flag "-m --model <model>" default="qwen4-35b-a3b-q3" help="Server model ID"
+#USAGE flag "-m --model <model>" default="qwen4-35b-a3b-q3-abliterated" help="Server model ID"
 #USAGE flag "--plain" help="Stream raw Markdown without a renderer"
 #USAGE arg "[question]" var=#true help="Ask once instead of starting a chat"
 set -eu

@@ -12,8 +12,8 @@
         "baseURL": "http://127.0.0.1:18084/v1"
       },
       "models": {
-        "qwen4-35b-a3b-q3": {
-          "name": "Qwen4 35B-A3B-GGUF:UD-Q3_K_XL (unsloth)",
+        "qwen4-35b-a3b-q3-abliterated": {
+          "name": "Qwen4 35B-A3B-abliterated UD-Q3_K_XL (SC117)",
           "body": {
             "reasoning_effort": "high",
             "chat_template_kwargs": { "enable_thinking": true },

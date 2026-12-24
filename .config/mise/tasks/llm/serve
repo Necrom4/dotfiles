@@ -3,7 +3,7 @@
 #USAGE flag "-b --backend <backend>" default="splash" help="Inference backend" {
 #USAGE   choices "splash" "llama.cpp"
 #USAGE }
-#USAGE arg "[model]" default="qwen4-35b-a3b-q3" help="Model preset to serve"
+#USAGE arg "[model]" default="qwen4-35b-a3b-q3-abliterated" help="Model preset to serve"
 #USAGE complete "model" run="for preset in \"${XDG_CONFIG_HOME:-$HOME/.config}\"/llm/models/*/*.sh; do if [ -f \"$preset\" ]; then basename \"$preset\" .sh; fi; done | sort -u"
 set -eu
 

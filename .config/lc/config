@@ -4,7 +4,7 @@
   [[primary]]
     backend = openai
     base_url = http://127.0.0.1:18084/v1
-    model = qwen4-35b-a3b-q3
+    model = qwen4-35b-a3b-q3-abliterated
     api_key =
     sysprompt = system.jinja
     vision = no

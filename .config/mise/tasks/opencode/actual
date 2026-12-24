@@ -8,7 +8,7 @@ export ACTUAL_SERVER_URL="$(security find-generic-password -a "$USER" -s opencod
 export ACTUAL_PASSWORD="$(security find-generic-password -a "$USER" -s opencode.actual.password -w "$keychain")"
 export ACTUAL_BUDGET_SYNC_ID="$(security find-generic-password -a "$USER" -s opencode.actual.sync-id -w "$keychain")"
 export OPENCODE_CONFIG_CONTENT='{
-  "model": "splash/qwen4-35b-a3b-q3",
+  "model": "splash/qwen4-35b-a3b-q3-abliterated",
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     { "action": "provider.use", "resource": "splash", "effect": "allow" },
