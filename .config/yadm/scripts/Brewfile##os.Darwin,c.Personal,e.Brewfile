@@ -2,6 +2,7 @@ tap "anomalyco/tap", trusted: true
 tap "arunjay4213/mosh-rs", "https://github.com/Arunjay4213/homebrew-mosh-rs"
 tap "bjarneo/cliamp"
 tap "domcyrus/rustnet", trusted: true
+tap "fxrdhan/tap"
 tap "homebrew/command-not-found"
 tap "janosmiko/tap", trusted: true
 tap "libracoder/kiri", trusted: { formulae: ["kiri"] }
@@ -47,8 +48,6 @@ brew "duckdb"
 brew "dust"
 # Perl lib for reading and writing EXIF metadata
 brew "exiftool"
-# Modern, maintained replacement for ls
-brew "fxrdhan/tap/lez", trusted: true
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
@@ -194,6 +193,8 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 brew "arunjay4213/mosh-rs/mosh-rs", trusted: true
 # A retro terminal music player inspired by Winamp 2.x
 brew "bjarneo/cliamp/cliamp", trusted: true
+# A modern, fast, and feature-rich replacement for ls written in Rust
+brew "fxrdhan/tap/lez", trusted: true
 # Lightning Fast Kubernetes navigator - keyboard-focused TUI for managing K8s clusters
 brew "janosmiko/tap/lfk"
 # Fast file synchronization and network forwarding for remote development
