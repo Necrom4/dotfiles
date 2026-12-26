@@ -4,7 +4,7 @@ tap "bjarneo/cliamp"
 tap "domcyrus/rustnet", trusted: true
 tap "homebrew/command-not-found"
 tap "janosmiko/tap", trusted: true
-tap "libracoder/kiri"
+tap "libracoder/kiri", trusted: { formulae: ["kiri"] }
 tap "mutagen-io/mutagen", trusted: true
 tap "necrom4/tap", trusted: true
 tap "tlipinski/tap", trusted: true
