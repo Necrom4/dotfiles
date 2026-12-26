@@ -1,4 +1,5 @@
 tap "anomalyco/tap", trusted: true
+tap "arunjay4213/mosh-rs", "https://github.com/Arunjay4213/homebrew-mosh-rs"
 tap "bjarneo/cliamp"
 tap "domcyrus/rustnet", trusted: true
 tap "homebrew/command-not-found"
@@ -105,8 +106,6 @@ brew "minikube"
 brew "mise"
 # Deep clean and optimize your Mac
 brew "mole"
-# Remote terminal application
-brew "mosh"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Cross-platform realtime network diagnostics TUI
@@ -191,6 +190,8 @@ brew "yq"
 brew "yt-dlp"
 # OpenCode V2 - the AI coding agent for the terminal
 brew "anomalyco/tap/opencode-v2", trusted: true
+# Mobile shell (mosh) in Rust: wire-compatible with mosh 1.4, with real scrollback
+brew "arunjay4213/mosh-rs/mosh-rs", trusted: true
 # A retro terminal music player inspired by Winamp 2.x
 brew "bjarneo/cliamp/cliamp", trusted: true
 # Lightning Fast Kubernetes navigator - keyboard-focused TUI for managing K8s clusters
