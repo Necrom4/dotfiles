@@ -55,7 +55,7 @@
             { "id": "xhigh", "body": { "reasoning_effort": "xhigh", "chat_template_kwargs": { "enable_thinking": true } } }
           ],
           "limit": {
-            "context": 65536,
+            "context": 262144,
             "output": 4096
           }
         }

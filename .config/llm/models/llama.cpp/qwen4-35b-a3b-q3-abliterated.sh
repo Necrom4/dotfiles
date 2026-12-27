@@ -1,7 +1,7 @@
 set -- \
   --hf-repo SC117/Qwen4-35B-A3B-abliterated-UD-GGUF:UD-Q3_K_XL \
   --no-mmproj \
-  --ctx-size 65536 \
+  --ctx-size 262144 \
   --parallel 1 \
   --cache-ram 1024 \
   --gpu-layers all \
