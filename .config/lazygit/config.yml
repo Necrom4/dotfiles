@@ -113,11 +113,14 @@ git:
   autoForwardBranches: onlyMainBranches
   fetchAll: true
   autoStageResolvedConflicts: true
-  branchLogCmd: >-
-    git log --graph --color=always --all --topo-order --date=relative --pretty=format:' %C(#FFC777)%h%C(reset) %C(#4FD6BE)%cd%C(reset) %C(magenta)·%C(reset)%C(auto)%d%C(reset) %C(#C8D3F5)%s%C(reset) %C(#636DA6)· %cn%C(reset)'
-  allBranchesLogCmds:
-    - >-
-      git log --graph --color=always --all --topo-order --date=relative --pretty=format:' %C(#FFC777)%h%C(reset) %C(#4FD6BE)%cd%C(reset) %C(magenta)·%C(reset)%C(auto)%d%C(reset) %C(#C8D3F5)%s%C(reset) %C(#636DA6)· %cn%C(reset)'
+  branchLogs:
+    - customLogCommand: >-
+        git log --graph --color=always --all --topo-order --date=relative --pretty=format:' %C(#FFC777)%h%C(reset) %C(#4FD6BE)%cd%C(reset) %C(magenta)·%C(reset)%C(auto)%d%C(reset) %C(#C8D3F5)%s%C(reset) %C(#636DA6)· %cn%C(reset)'
+    - {}
+  allBranchesLogs:
+    - customLogCommand: >-
+        git log --graph --color=always --all --topo-order --date=relative --pretty=format:' %C(#FFC777)%h%C(reset) %C(#4FD6BE)%cd%C(reset) %C(magenta)·%C(reset)%C(auto)%d%C(reset) %C(#C8D3F5)%s%C(reset) %C(#636DA6)· %cn%C(reset)'
+    - {}
   ignoreWhitespaceInDiffView: false
   diffContextSize: 3
   renameSimilarityThreshold: 50
@@ -329,33 +332,24 @@ notARepository: prompt
 promptToReturnFromSubprocess: true
 keybinding:
   universal:
-    quit: q
-    quit-alt1: <c-c>
+    quit: [q, <c-c>]
     suspendApp: <c-z>
     return: <esc>
     quitWithoutChangingDirectory: Q
     togglePanel: <tab>
-    prevItem: <up>
-    nextItem: <down>
-    prevItem-alt: k
-    nextItem-alt: j
+    prevItem: [<up>, k]
+    nextItem: [<down>, j]
     prevPage: ","
     nextPage: .
     scrollLeft: H
     scrollRight: L
-    gotoTop: <
-    gotoBottom: ">"
-    gotoTop-alt: <home>
-    gotoBottom-alt: <end>
+    gotoTop: [<, <home>]
+    gotoBottom: [">", <end>]
     toggleRangeSelect: v
     rangeSelectDown: <s-down>
     rangeSelectUp: <s-up>
-    prevBlock: <left>
-    nextBlock: <right>
-    prevBlock-alt: h
-    nextBlock-alt: l
-    nextBlock-alt2: <tab>
-    prevBlock-alt2: <backtab>
+    prevBlock: [<left>, h, <backtab>]
+    nextBlock: [<right>, l, <tab>]
     jumpToBlock:
       - "1"
       - "2"
@@ -372,18 +366,13 @@ keybinding:
     confirm: <enter>
     confirmMenu: <enter>
     confirmSuggestion: <enter>
-    confirmInEditor: <a-enter>
-    confirmInEditor-alt: <c-s>
+    confirmInEditor: [<a-enter>, <c-s>]
     remove: d
     new: "n"
     edit: e
     openFile: o
-    scrollUpMain: <pgup>
-    scrollDownMain: <pgdown>
-    scrollUpMain-alt1: K
-    scrollDownMain-alt1: J
-    scrollUpMain-alt2: <c-u>
-    scrollDownMain-alt2: <c-d>
+    scrollUpMain: [<pgup>, K, <c-u>]
+    scrollDownMain: [<pgdown>, J, <c-d>]
     executeShellCommand: ":"
     createRebaseOptionsMenu: m
     pushFiles: P
@@ -398,8 +387,7 @@ keybinding:
     undo: z
     redo: Z
     filteringMenu: <c-s>
-    diffingMenu: W
-    diffingMenu-alt: <c-e>
+    diffingMenu: [W, <c-e>]
     copyToClipboard: <c-o>
     openRecentRepos: <c-r>
     submitEditorText: <enter>
