@@ -3,6 +3,7 @@
 #USAGE flag "-b --backend <backend>" default="splash" help="Inference backend" {
 #USAGE   choices "splash" "llama.cpp"
 #USAGE }
+#USAGE flag "--vision" help="Enable vision for a Splash preset with a projector"
 #USAGE arg "[model]" default="qwen4-35b-a3b-q3-abliterated" help="Model preset to serve"
 #USAGE complete "model" run="for preset in \"${XDG_CONFIG_HOME:-$HOME/.config}\"/llm/models/*/*.sh; do if [ -f \"$preset\" ]; then basename \"$preset\" .sh; fi; done | sort -u"
 set -eu
@@ -21,12 +22,17 @@ if [ ! -r "$preset" ]; then
 fi
 
 if [ "$usage_backend" = llama.cpp ]; then
+  if [ "${usage_vision:-false}" = true ]; then
+    printf '%s\n' '--vision is only supported by Splash presets.' >&2
+    exit 1
+  fi
   . "$preset"
   exec llama-server --host 127.0.0.1 --port 18084 --no-ui --cors-origins localhost \
     --alias "$usage_model" "$@"
 fi
 
 hub_cache=${HF_HUB_CACHE:-${HF_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}/hub}
+mmproj=
 . "$preset"
 
 if [ ! -r "$target" ] || [ ! -r "$draft/config.json" ] || [ ! -r "$draft/model.safetensors" ]; then
@@ -35,7 +41,21 @@ if [ ! -r "$target" ] || [ ! -r "$draft/config.json" ] || [ ! -r "$draft/model.s
   exit 1
 fi
 
+if [ "${usage_vision:-false}" = true ]; then
+  if [ -z "$mmproj" ]; then
+    printf 'Splash preset %s does not configure a vision projector.\n' "$usage_model" >&2
+    exit 1
+  fi
+  if [ ! -r "$mmproj" ]; then
+    printf 'Splash preset %s requires the vision projector:\n%s\n' "$usage_model" "$mmproj" >&2
+    exit 1
+  fi
+  set -- --mmproj "$mmproj"
+else
+  set -- --language-only
+fi
+
 exec splash-m1 serve --model "$model_id" --model-dir "$target" --draft-model "$draft" \
-  --host 127.0.0.1 --port 18084 --offline --language-only --max-context "$context" \
+  --host 127.0.0.1 --port 18084 --offline "$@" --max-context "$context" \
   --served-model-name "$served_model_name" --announce-served-name \
   --max-concurrent-requests 1 --max-cache-disk 0 --default-reasoning-effort none
