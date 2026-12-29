@@ -84,6 +84,11 @@
           "ANKI_CONNECT_URL": "http://localhost:8765"
         },
         "disabled": true
+      },
+      "browse": {
+        "type": "local",
+        "command": ["npx", "-y", "@opencode/browse@latest", "mcp"],
+        "pool": true
       }
     }
   }
