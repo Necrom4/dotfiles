@@ -52,6 +52,21 @@ export OPENCODE_CONFIG_CONTENT='{
     { "action": "tool.use", "resource": "ibkr_search_investment_topics:*", "effect": "allow" },
     { "action": "tool.use", "resource": "ibkr_whats_new:*", "effect": "allow" }
   ],
+  "permissions": [
+    { "action": "actual_*", "resource": "*", "effect": "ask" },
+    { "action": "actual_get-*", "resource": "*", "effect": "allow" },
+    { "action": "actual_query", "resource": "*", "effect": "allow" },
+    { "action": "actual_balance-history", "resource": "*", "effect": "allow" },
+    { "action": "actual_budget-review", "resource": "*", "effect": "allow" },
+    { "action": "actual_budget-vs-actual", "resource": "*", "effect": "allow" },
+    { "action": "actual_cash-flow", "resource": "*", "effect": "allow" },
+    { "action": "actual_category-trends", "resource": "*", "effect": "allow" },
+    { "action": "actual_financial-insights", "resource": "*", "effect": "allow" },
+    { "action": "actual_monthly-summary", "resource": "*", "effect": "allow" },
+    { "action": "actual_net-worth", "resource": "*", "effect": "allow" },
+    { "action": "actual_spending-by-category", "resource": "*", "effect": "allow" },
+    { "action": "actual_spending-by-payee", "resource": "*", "effect": "allow" }
+  ],
   "mcp": {
     "servers": {
       "ibkr": {
@@ -60,7 +75,7 @@ export OPENCODE_CONFIG_CONTENT='{
       },
       "actual": {
         "type": "local",
-        "command": ["npx", "-y", "actual-mcp"],
+        "command": ["npx", "-y", "actual-mcp", "--enable-write"],
         "environment": {
           "ACTUAL_SERVER_URL": "{env:ACTUAL_SERVER_URL}",
           "ACTUAL_PASSWORD": "{env:ACTUAL_PASSWORD}",
