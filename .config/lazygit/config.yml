@@ -5,6 +5,7 @@ gui:
       ".j2":
         icon: ""
         color: "#b51010"
+  separateStagedAndUnstagedFiles: false
   scrollHeight: 2
   scrollPastBottom: true
   scrollOffMargin: 2
