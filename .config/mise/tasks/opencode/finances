@@ -1,5 +1,5 @@
 #!/usr/bin/env zsh
-#MISE description="Start a private OpenCode server for finances (local model, Actual, IBKR)"
+#MISE description="Start a private OpenCode server for finances"
 #MISE quiet=true
 
 set -eu
@@ -85,36 +85,4 @@ export OPENCODE_CONFIG_CONTENT='{
     }
   }
 }'
-
-# The TUI and the web UI share one private server on a fixed port. The web
-# password is generated once and kept in the keychain.
-web_port=49476
-web_password="$(security find-generic-password -a "$USER" -s opencode.finances.web-password -w "$keychain" 2>/dev/null)" || true
-if [[ -z "${web_password:-}" ]]; then
-  web_password="$(openssl rand -hex 24)"
-  security add-generic-password -U -a "$USER" -s opencode.finances.web-password -w "$web_password" "$keychain"
-fi
-export OPENCODE_PASSWORD="$web_password"
-
-opencode serve --hostname 127.0.0.1 --port "$web_port" &
-server_pid=$!
-cleanup() { kill "$server_pid" 2>/dev/null || true; }
-trap cleanup EXIT
-trap 'cleanup; exit 130' INT
-trap 'cleanup; exit 143' TERM
-
-ready=0
-for _ in {1..50}; do
-  if curl -sf -o /dev/null "http://127.0.0.1:$web_port/"; then
-    ready=1
-    break
-  fi
-  sleep 0.2
-done
-if [[ "$ready" -ne 1 ]]; then
-  echo "finances: server did not start on port $web_port" >&2
-  exit 1
-fi
-
-echo "Web UI: http://127.0.0.1:$web_port (password: keychain item opencode.finances.web-password)"
-opencode --server "http://127.0.0.1:$web_port" "$@"
+exec opencode --standalone "$@"
