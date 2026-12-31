@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/zsh
 #MISE description="Serve one local model in the foreground"
 #USAGE flag "-b --backend <backend>" default="splash" help="Inference backend" {
 #USAGE   choices "splash" "llama.cpp"
@@ -55,7 +55,14 @@ else
   set -- --language-only
 fi
 
+umask 077
+log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/splash"
+mkdir -p "$log_dir"
+log_file=$(mktemp "$log_dir/serve-XXXXXXXX")
+printf 'Splash log: %s\n' "$log_file" >&2
+
 exec splash-m1 serve --model "$model_id" --model-dir "$target" --draft-model "$draft" \
   --host 127.0.0.1 --port 18084 --offline "$@" --max-context "$context" \
   --served-model-name "$served_model_name" --announce-served-name \
-  --max-concurrent-requests 1 --max-cache-disk 0 --default-reasoning-effort none
+  --max-concurrent-requests 1 --max-cache-disk 0 --default-reasoning-effort none \
+  > >(tee -a "$log_file") 2>&1
