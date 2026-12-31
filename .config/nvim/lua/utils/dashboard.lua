@@ -57,7 +57,12 @@ local function fetch_stats()
 		elseif item.type == "Processes" and item.result and item.result[1] then
 			stats.processes = tostring(item.result[1].processes)
 		elseif item.type == "LocalIp" and item.result and item.result[1] then
-			stats.local_ip = item.result[1].ipv4
+			local ip_data = item.result[1].ipv4
+			if type(ip_data) == "string" then
+				stats.local_ip = ip_data
+			elseif type(ip_data) == "table" and ip_data[1] then
+				stats.local_ip = ip_data[1].addr
+			end
 		elseif item.type == "Uptime" and item.result then
 			stats.uptime = item.result.bootTime
 		end
