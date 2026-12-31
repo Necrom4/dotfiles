@@ -3,6 +3,8 @@
 #MISE quiet=true
 
 set -eu
+export MCP_BRIDGE_DATA_DIR="$HOME/.local/share/actual-mcp-server"
+mkdir -p -m 700 "$MCP_BRIDGE_DATA_DIR"
 keychain="$HOME/Library/Keychains/login.keychain-db"
 export ACTUAL_SERVER_URL="$(security find-generic-password -a "$USER" -s opencode.actual.server-url -w "$keychain")"
 export ACTUAL_PASSWORD="$(security find-generic-password -a "$USER" -s opencode.actual.password -w "$keychain")"
@@ -54,18 +56,12 @@ export OPENCODE_CONFIG_CONTENT='{
   ],
   "permissions": [
     { "action": "actual_*", "resource": "*", "effect": "ask" },
-    { "action": "actual_get-*", "resource": "*", "effect": "allow" },
-    { "action": "actual_query", "resource": "*", "effect": "allow" },
-    { "action": "actual_balance-history", "resource": "*", "effect": "allow" },
-    { "action": "actual_budget-review", "resource": "*", "effect": "allow" },
-    { "action": "actual_budget-vs-actual", "resource": "*", "effect": "allow" },
-    { "action": "actual_cash-flow", "resource": "*", "effect": "allow" },
-    { "action": "actual_category-trends", "resource": "*", "effect": "allow" },
-    { "action": "actual_financial-insights", "resource": "*", "effect": "allow" },
-    { "action": "actual_monthly-summary", "resource": "*", "effect": "allow" },
-    { "action": "actual_net-worth", "resource": "*", "effect": "allow" },
-    { "action": "actual_spending-by-category", "resource": "*", "effect": "allow" },
-    { "action": "actual_spending-by-payee", "resource": "*", "effect": "allow" }
+    { "action": "actual_get_context", "resource": "*", "effect": "allow" },
+    { "action": "actual_list_entities", "resource": "*", "effect": "allow" },
+    { "action": "actual_search_transactions", "resource": "*", "effect": "allow" },
+    { "action": "actual_summarize_transactions", "resource": "*", "effect": "allow" },
+    { "action": "actual_list_budget_months", "resource": "*", "effect": "allow" },
+    { "action": "actual_run_query", "resource": "*", "effect": "allow" }
   ],
   "mcp": {
     "servers": {
@@ -75,11 +71,12 @@ export OPENCODE_CONFIG_CONTENT='{
       },
       "actual": {
         "type": "local",
-        "command": ["npx", "-y", "actual-mcp", "--enable-write"],
+        "command": ["npx", "-y", "actual-mcp-server@0.47.2", "--stdio"],
         "environment": {
           "ACTUAL_SERVER_URL": "{env:ACTUAL_SERVER_URL}",
           "ACTUAL_PASSWORD": "{env:ACTUAL_PASSWORD}",
-          "ACTUAL_BUDGET_SYNC_ID": "{env:ACTUAL_BUDGET_SYNC_ID}"
+          "ACTUAL_BUDGET_SYNC_ID": "{env:ACTUAL_BUDGET_SYNC_ID}",
+          "MCP_BRIDGE_DATA_DIR": "{env:MCP_BRIDGE_DATA_DIR}"
         }
       }
     }
