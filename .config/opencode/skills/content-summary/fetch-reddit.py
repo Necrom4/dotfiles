@@ -14,9 +14,10 @@ Usage:
 
 Output:
     Metadata lines on stdout (post_id, subreddit, title, author, score,
-    created, provider, comments, thread). The thread file holds the post
-    text and every comment with its depth, author, score, time, and body.
-    Exit 1 when no provider yields the thread.
+    created, provider, comments, images, thread). The thread file holds
+    the post text, every comment with its depth, author, score, time,
+    and body, and the local paths of any post images, which the helper
+    downloads. Exit 1 when no provider yields the thread.
 """
 
 import argparse
@@ -148,6 +149,31 @@ def strip_tags(text):
     return re.sub(r"\n{3,}", "\n\n", htmllib.unescape(text)).strip()
 
 
+def find_post_images(body):
+    """Return srcs for post images on a redlib page, capped at ten.
+
+    Redlib proxies post media under /img/; avatars live under
+    /img/snoovatar/ and link previews under /preview/, so both are
+    skipped. The post region ends at the first comment block.
+    """
+    start = body.find('class="post')
+    match = re.search(r'<div id="[a-z0-9]+" class="comment', body)
+    end = match.start() if match else len(body)
+    if start < 0 or end <= start:
+        return []
+    srcs = []
+    for tag in re.finditer(r"<img[^>]*>", body[start:end]):
+        src = re.search(r'src="([^"]+)"', tag.group(0))
+        if not src:
+            continue
+        src = htmllib.unescape(src.group(1))
+        if src.startswith("/img/") and "snoovatar" not in src:
+            srcs.append(src)
+        elif "redd.it" in src:
+            srcs.append(src)
+    return srcs[:10]
+
+
 def parse_post(body):
     """Extract the post from a redlib thread page."""
     post = {}
@@ -171,6 +197,7 @@ def parse_post(body):
     post["body"] = strip_tags(match.group(1)) if match else ""
     match = re.search(r'<div class="post_score" title="(\d+)">', body)
     post["score"] = int(match.group(1)) if match else None
+    post["images"] = find_post_images(body)
     return post
 
 
@@ -212,6 +239,33 @@ def parse_comments(body):
     return comments
 
 
+def download(url, jar, tor, out):
+    """Fetch url into the file out. Return the HTTP status code."""
+    result = subprocess.run(curl_args(jar, tor, out=out) + ["--", url],
+                            capture_output=True, text=True, env=curl_env(tor))
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip().splitlines()[-1] or "curl failed")
+    code = result.stdout.strip()
+    return int(code) if code.isdigit() else 0
+
+
+def save_images(base, post, jar, tor):
+    """Download each post image next to the thread data. Return the paths."""
+    paths = []
+    for src in post.get("images", []):
+        url = src if src.startswith("http") else base + src
+        suffix = os.path.splitext(urlsplit(url).path)[1] or ".png"
+        out = tempfile.mktemp(prefix="content-summary-reddit-img-", suffix=suffix)
+        try:
+            if download(url, jar, tor, out) == 200:
+                paths.append(out)
+            else:
+                os.remove(out)
+        except (RuntimeError, OSError):
+            pass
+    return paths
+
+
 def fetch_thread(post_id, tor, subreddit="x"):
     """Try each redlib instance. Return (provider, post, comments) or raise."""
     errors = []
@@ -235,6 +289,7 @@ def fetch_thread(post_id, tor, subreddit="x"):
                 errors.append(f"{base}: no post title in response")
                 continue
             comments = parse_comments(body)
+            post["images"] = save_images(base, post, jar, tor)
             print(f"fetch-reddit: {base} answered ({len(comments)} comments)",
                   file=sys.stderr)
             return base, post, comments
@@ -291,6 +346,10 @@ def render_thread(provider, post, comments):
     lines.append(f"PROVIDER: {provider}")
     lines.append("BODY:")
     lines.append(post.get("body", ""))
+    if post.get("images"):
+        lines.append("")
+        lines.append(f"IMAGES ({len(post['images'])}):")
+        lines.extend(post["images"])
     lines.append("")
     lines.append(f"=== COMMENTS ({len(comments)}) ===")
     for comment in comments:
@@ -343,6 +402,8 @@ def main():
         print(f"provider={provider}")
         if comment_count is not None:
             print(f"comments={comment_count}")
+        if post.get("images"):
+            print(f"images={len(post['images'])}")
         print(f"thread={thread_path}")
     except (RuntimeError, OSError, ValueError) as error:
         print(f"fetch-reddit: {error}", file=sys.stderr)
